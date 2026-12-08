@@ -1,0 +1,96 @@
+import { NextResponse } from "next/server";
+import { getAdminSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { projectInputSchema } from "@/lib/project-validation";
+import { z } from "zod";
+
+function unauthorized() {
+  return NextResponse.json({ error: "Owner authentication is required." }, { status: 401 });
+}
+
+export async function POST(request: Request) {
+  if (!await getAdminSession()) return unauthorized();
+  const payload = await request.json().catch(() => null);
+  const parsed = projectInputSchema.safeParse(payload);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Check project fields and try again." }, { status: 400 });
+  }
+  const project = parsed.data;
+  if (project.id) return NextResponse.json({ error: "A new project cannot include an ID." }, { status: 400 });
+  const created = await prisma.project.create({
+    data: {
+      title: project.title,
+      slug: project.slug,
+      industry: project.industry,
+      description: project.description,
+      coverImage: project.coverImage || null,
+      problem: project.problem,
+      solution: project.solution,
+      resultHeadline: project.resultHeadline,
+      resultDetails: project.resultDetails,
+      tools: project.tools,
+      demoVideoUrl: project.demoVideoUrl || null,
+      screenshots: project.screenshots,
+      featured: project.featured,
+      published: project.status === "published",
+      isSample: false,
+      projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
+    },
+  });
+  return NextResponse.json({ success: true, id: created.id }, { status: 201 });
+}
+
+export async function PUT(request: Request) {
+  if (!await getAdminSession()) return unauthorized();
+  const payload = await request.json().catch(() => null);
+  const parsed = projectInputSchema.safeParse(payload);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Check project fields and try again." }, { status: 400 });
+  }
+  const project = parsed.data;
+  if (!project.id) return NextResponse.json({ error: "Project ID is required." }, { status: 400 });
+  const updated = await prisma.project.update({
+    where: { id: project.id },
+    data: {
+      title: project.title,
+      slug: project.slug,
+      industry: project.industry,
+      description: project.description,
+      coverImage: project.coverImage || null,
+      problem: project.problem,
+      solution: project.solution,
+      resultHeadline: project.resultHeadline,
+      resultDetails: project.resultDetails,
+      tools: project.tools,
+      demoVideoUrl: project.demoVideoUrl || null,
+      screenshots: project.screenshots,
+      featured: project.featured,
+      published: project.status === "published",
+      projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
+    },
+  });
+  return NextResponse.json({ success: true, id: updated.id });
+}
+
+const mutationSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("delete"), id: z.string().cuid() }),
+  z.object({ action: z.literal("published"), id: z.string().cuid(), value: z.boolean() }),
+  z.object({ action: z.literal("featured"), id: z.string().cuid(), value: z.boolean() }),
+]);
+
+export async function PATCH(request: Request) {
+  if (!await getAdminSession()) return unauthorized();
+  const payload = await request.json().catch(() => null);
+  const parsed = mutationSchema.safeParse(payload);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid project action." }, { status: 400 });
+
+  if (parsed.data.action === "delete") {
+    await prisma.project.delete({ where: { id: parsed.data.id } });
+  } else {
+    await prisma.project.update({
+      where: { id: parsed.data.id },
+      data: { [parsed.data.action]: parsed.data.value },
+    });
+  }
+  return NextResponse.json({ success: true });
+}
