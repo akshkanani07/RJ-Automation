@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { projectInputSchema } from "@/lib/project-validation";
+import { revalidateProjectPages } from "@/lib/revalidate-projects";
 import { z } from "zod";
 
 function unauthorized() {
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
       projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
     },
   });
+  revalidateProjectPages([created.slug]);
   return NextResponse.json({ success: true, id: created.id }, { status: 201 });
 }
 
@@ -49,6 +51,11 @@ export async function PUT(request: Request) {
   }
   const project = parsed.data;
   if (!project.id) return NextResponse.json({ error: "Project ID is required." }, { status: 400 });
+  const existing = await prisma.project.findUnique({
+    where: { id: project.id },
+    select: { slug: true },
+  });
+  if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
   const updated = await prisma.project.update({
     where: { id: project.id },
     data: {
@@ -69,6 +76,7 @@ export async function PUT(request: Request) {
       projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
     },
   });
+  revalidateProjectPages([existing.slug, updated.slug]);
   return NextResponse.json({ success: true, id: updated.id });
 }
 
@@ -84,6 +92,12 @@ export async function PATCH(request: Request) {
   const parsed = mutationSchema.safeParse(payload);
   if (!parsed.success) return NextResponse.json({ error: "Invalid project action." }, { status: 400 });
 
+  const existing = await prisma.project.findUnique({
+    where: { id: parsed.data.id },
+    select: { slug: true },
+  });
+  if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
+
   if (parsed.data.action === "delete") {
     await prisma.project.delete({ where: { id: parsed.data.id } });
   } else {
@@ -92,5 +106,6 @@ export async function PATCH(request: Request) {
       data: { [parsed.data.action]: parsed.data.value },
     });
   }
+  revalidateProjectPages([existing.slug]);
   return NextResponse.json({ success: true });
 }

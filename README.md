@@ -103,6 +103,7 @@ The contact and admin login rate limits are intentionally lightweight in-memory 
 - `/admin/*` is guarded by the Next.js request proxy and server pages verify the session again. Project and image write APIs independently re-check the owner session.
 - Use **New project** to add a draft. The editor supports editable slugs, markdown write/preview fields, tool tags, cover image URLs or development uploads, screenshots, demo links, featured status, and publishing.
 - Draft projects are not returned by public portfolio queries. Publishing and featured state can be changed from the dashboard. Deletion requires confirmation.
+- Project creates, edits, publish/draft changes, featured changes, and deletions revalidate the home page, portfolio, case-study pages, and sitemap. Public changes appear on the next request without rebuilding or redeploying.
 - Four seed entries demonstrate the requested jewellery, bakery, diamond-stock, and travel workflows. They are marked as **Editable sample** in the UI and database. Replace them with accurate, client-approved case studies and verified outcome metrics before presenting them as client work.
 
 ### Image uploads
