@@ -17,7 +17,7 @@ export function LegalPage({ title, eyebrow, intro, sections }: { title: string; 
         <aside className="min-w-0 self-start lg:sticky lg:top-24">
           <p className="eyebrow text-emerald-800">ON THIS PAGE</p>
           <nav aria-label={`${title} table of contents`} className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
-            {sections.map((section) => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-lg px-2.5 py-2 text-xs text-slate-600 transition-colors hover:bg-white hover:text-ink lg:text-sm">{section.title}</a>)}
+            {sections.map((section) => <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2.5 py-2 text-xs text-slate-600 transition-colors hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald lg:text-sm">{section.title}</a>)}
           </nav>
         </aside>
         <article className="min-w-0 max-w-3xl">

@@ -33,7 +33,7 @@ export default function ContactPage() {
               <p className="eyebrow text-violet">DIRECT CONTACT</p>
               <div className="mt-5 space-y-4">
                 {site.phone && (
-                  <a href={`tel:${site.phone.replace(/\s+/g, "")}`} className="text-sm text-ink underline-offset-4 hover:underline">{site.phone}</a>
+                  <a href={`tel:${site.phone.replace(/\s+/g, "")}`} className="inline-flex min-h-11 items-center text-sm text-ink underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald">{site.phone}</a>
                 )}
                 <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><MapPin size={17} /></span><span className="pt-2">{site.location}</span></div>
                 <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><Clock3 size={17} /></span><span className="pt-2">{site.workingHours}</span></div>

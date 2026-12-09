@@ -14,7 +14,7 @@ export function FloatingActions() {
         type="button"
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="grid size-10 place-items-center rounded-full border border-white/20 bg-ink/90 text-white shadow-lg backdrop-blur transition-colors hover:bg-ink"
+        className="grid size-11 place-items-center rounded-full border border-white/20 bg-ink/90 text-white shadow-lg backdrop-blur transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2"
       >
         <ArrowUp size={17} />
       </button>

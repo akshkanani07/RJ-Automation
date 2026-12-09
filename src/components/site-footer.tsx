@@ -20,7 +20,7 @@ export function SiteFooter() {
             <div className="mt-6 flex items-center gap-2.5">
               {site.socialLinks.filter((social) => social.href).map((social) => {
                 return (
-                  <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} className="grid size-9 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-emerald/60 hover:text-emerald">
+                  <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} className="grid size-11 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-emerald/60 hover:text-emerald">
                     <span className="font-[family-name:var(--font-jakarta)] text-xs font-bold">{social.short}</span>
                   </a>
                 );
