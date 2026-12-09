@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bot, Braces, Database, MessageCircle, Workflow, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { serviceList } from "@/lib/site";
@@ -12,16 +14,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const icons = [Workflow, Bot, MessageCircle, Zap, Database, Braces, Workflow];
-const outcomes = [
-  ["Fewer manual handoffs", "Reliable sync between the apps you already use", "Clear alerts when data needs attention"],
-  ["Answers grounded in your content", "A clear route to a person when unsure", "Human review for important decisions"],
-  ["Timely updates with the right context", "A structured inbox and follow-up trail", "Opt-in and template-aware messaging flows"],
-  ["Consistent lead capture across channels", "Useful context before the first call", "Ownership and next-step reminders"],
-  ["Validated, repeatable data updates", "Less re-keying between spreadsheets and systems", "Reports that arrive ready to use"],
-  ["A cleaner view of customer and operations data", "Fewer mismatches across systems", "API integrations with visible failure paths"],
-  ["Purpose-built screens for one clear job", "Role-aware workflows and useful reporting", "Documentation and an owner-friendly handover"],
-];
-
 export default function ServicesPage() {
   return (
     <>
@@ -51,7 +43,7 @@ export default function ServicesPage() {
                     <div>
                       <p className="eyebrow text-emerald-800">WHAT YOU GET</p>
                       <ul className="mt-4 space-y-3">
-                        {outcomes[index].map((item) => <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" />{item}</li>)}
+                        {service.outcomes.map((item) => <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" />{item}</li>)}
                       </ul>
                     </div>
                     <div className="rounded-2xl bg-mist p-5">
@@ -60,7 +52,9 @@ export default function ServicesPage() {
                       <p className="mt-4 text-xs leading-5 text-slate-500">The stack is chosen around your current systems, data, and team—not the other way around.</p>
                     </div>
                     <div className="flex items-center justify-between gap-3 border-t border-ink/8 pt-4 sm:col-span-2">
-                      <p className="text-sm text-slate-600">Have a question about this service?</p>
+                      <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">
+                        Explore this service <ArrowRight size={15} />
+                      </Link>
                       <WhatsAppButton size="sm" message={{ type: "service", serviceName: service.title }} />
                     </div>
                   </div>

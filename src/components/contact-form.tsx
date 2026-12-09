@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { contactSchema, type ContactFormData, type ContactFormValues } from "@/lib/contact-schema";
+import { trackWhatsAppInquiryStarted } from "@/lib/conversion-events";
 import {
   Select,
   SelectContent,
@@ -97,6 +98,7 @@ export function ContactForm() {
       message: values.message,
     });
     const popup = window.open("about:blank", "_blank");
+    trackWhatsAppInquiryStarted("contact");
     persistInquiry(values);
 
     if (!popup) {

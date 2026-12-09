@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublicProjects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { serviceList, site } from "@/lib/site";
 import { getPublishedInsights } from "@/lib/insights";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,6 +10,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : path === "/work" || path === "/services" ? 0.8 : 0.6,
+  }));
+  const serviceEntries: MetadataRoute.Sitemap = serviceList.map((service) => ({
+    url: new URL(`/services/${encodeURIComponent(service.slug)}`, site.url).toString(),
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
   const projects = await getPublicProjects();
   const insights = await getPublishedInsights();
@@ -30,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticEntries,
+    ...serviceEntries,
     ...projectEntries,
     ...insightEntries,
   ];

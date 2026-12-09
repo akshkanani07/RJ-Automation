@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/tooltip";
 import { buildWhatsAppLink, type WhatsAppInquiry } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { trackWhatsAppInquiryStarted } from "@/lib/conversion-events";
 import type { MouseEventHandler } from "react";
 
 type WhatsAppButtonProps = {
@@ -37,6 +38,12 @@ export function WhatsAppButton({
 }: WhatsAppButtonProps) {
   const link = href ?? buildWhatsAppLink(message ?? { type: "general" });
   const usesNativeButton = type === "submit" || onClick !== undefined;
+  const inquiryType = message?.type ?? "general";
+
+  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+    if (type !== "submit") trackWhatsAppInquiryStarted(inquiryType);
+    onClick?.(event);
+  }
 
   return (
     <Tooltip>
@@ -54,7 +61,7 @@ export function WhatsAppButton({
             )}
             nativeButton={usesNativeButton}
             render={usesNativeButton ? undefined : <a href={link} target="_blank" rel="noopener noreferrer" />}
-            onClick={onClick}
+            onClick={handleClick}
           />
         }
       >

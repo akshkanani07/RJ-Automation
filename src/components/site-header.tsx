@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { site, navigation } from "@/lib/site";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { trackCallIntent } from "@/lib/conversion-events";
 import {
   Sheet,
   SheetContent,
@@ -54,11 +55,11 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           {site.calUrl ? (
-            <a href={site.calUrl} target="_blank" rel="noreferrer" className={buttonVariants({ size: "default" }) + " h-11 gap-1.5 rounded-full px-4"}>
+            <a href={site.calUrl} target="_blank" rel="noreferrer" onClick={() => trackCallIntent("header")} className={buttonVariants({ size: "default" }) + " h-11 gap-1.5 rounded-full px-4"}>
               Book a call <ArrowUpRight size={15} />
             </a>
           ) : (
-            <Link href="/contact" className={buttonVariants({ size: "default" }) + " h-11 gap-1.5 rounded-full px-4"}>
+            <Link href="/contact" onClick={() => trackCallIntent("header")} className={buttonVariants({ size: "default" }) + " h-11 gap-1.5 rounded-full px-4"}>
               Book a call <ArrowUpRight size={15} />
             </Link>
           )}
@@ -87,11 +88,11 @@ export function SiteHeader() {
             </nav>
             <div className="mt-4 flex flex-col gap-3">
               {site.calUrl ? (
-                <a href={site.calUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className={buttonVariants({ size: "lg" }) + " h-12 rounded-full"}>
+                <a href={site.calUrl} target="_blank" rel="noreferrer" onClick={() => { trackCallIntent("mobile_menu"); setOpen(false); }} className={buttonVariants({ size: "lg" }) + " h-12 rounded-full"}>
                   Book a call
                 </a>
               ) : (
-                <Link href="/contact" onClick={() => setOpen(false)} className={buttonVariants({ size: "lg" }) + " h-12 rounded-full"}>
+                <Link href="/contact" onClick={() => { trackCallIntent("mobile_menu"); setOpen(false); }} className={buttonVariants({ size: "lg" }) + " h-12 rounded-full"}>
                   Book a call
                 </Link>
               )}

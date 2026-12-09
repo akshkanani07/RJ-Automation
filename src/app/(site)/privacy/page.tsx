@@ -49,7 +49,7 @@ function getSections(settings: PublicSiteSettings): LegalSection[] {
   {
     id: "cookies",
     title: "8. Cookies and analytics",
-    body: <p>This website does not use advertising cookies or cross-site advertising trackers. If enabled for a deployment, Vercel Web Analytics measures page visits and site performance, and Sentry processes technical error and diagnostic events. These tools may receive information such as the page URL and browser or device details needed to understand usage or diagnose a fault. They are disabled unless configured by the site owner. Their providers may process data outside India under their own privacy terms. Do not include personal or sensitive information in URLs or diagnostic data; any consent required by applicable law must be obtained before enabling optional analytics.</p>,
+    body: <p>This website does not use advertising cookies or cross-site advertising trackers. If enabled for a deployment, Vercel Web Analytics measures page visits and site performance and records when a visitor starts a WhatsApp inquiry or selects a booking action. Those custom events contain only a coarse inquiry type or interface location—not form values, message text, names, email addresses, or phone numbers. Sentry processes technical error and diagnostic events. These tools may receive information such as the page URL and browser or device details needed to understand usage or diagnose a fault. They are disabled unless configured by the site owner. Their providers may process data outside India under their own privacy terms. Do not include personal or sensitive information in URLs or diagnostic data; any consent required by applicable law must be obtained before enabling optional analytics.</p>,
   },
   {
     id: "rights",

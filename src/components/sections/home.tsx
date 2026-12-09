@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { processSteps, serviceList, site } from "@/lib/site";
 import type { ProjectRecord } from "@/lib/sample-projects";
 import type { PublishedTestimonial } from "@/lib/testimonials";
+import { TrackedLink } from "@/components/tracked-link";
 
 const iconMap = {
   workflow: Workflow,
@@ -70,13 +71,13 @@ export function HomeSections({
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {site.calUrl ? (
-                <a href={site.calUrl} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6 text-sm"}>
+                <TrackedLink href={site.calUrl} external source="hero" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6 text-sm"}>
                   Book a free call <ArrowUpRight size={16} />
-                </a>
+                </TrackedLink>
               ) : (
-                <Link href="/contact" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6 text-sm"}>
+                <TrackedLink href="/contact" source="hero" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6 text-sm"}>
                   Book a free call <ArrowUpRight size={16} />
-                </Link>
+                </TrackedLink>
               )}
               <Link href="/work" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5">
                 View my work <ArrowRight size={15} />
@@ -230,9 +231,9 @@ export function HomeSections({
             <p className="mt-4 max-w-xl text-base leading-7 text-white/65">Bring the messy spreadsheet, the repeated follow-up, or the half-connected tools. We’ll find the useful next step.</p>
           </div>
           {site.calUrl ? (
-            <a href={site.calUrl} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg" }) + " h-12 shrink-0 gap-2 rounded-full px-6"}>Book a free call <ArrowUpRight size={16} /></a>
+            <TrackedLink href={site.calUrl} external source="final_cta" className={buttonVariants({ size: "lg" }) + " h-12 shrink-0 gap-2 rounded-full px-6"}>Book a free call <ArrowUpRight size={16} /></TrackedLink>
           ) : (
-            <Link href="/contact" className={buttonVariants({ size: "lg" }) + " h-12 shrink-0 gap-2 rounded-full px-6"}>Book a free call <ArrowUpRight size={16} /></Link>
+            <TrackedLink href="/contact" source="final_cta" className={buttonVariants({ size: "lg" }) + " h-12 shrink-0 gap-2 rounded-full px-6"}>Book a free call <ArrowUpRight size={16} /></TrackedLink>
           )}
         </div>
       </section>
