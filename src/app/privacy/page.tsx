@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
   {
     id: "cookies",
     title: "8. Cookies and analytics",
-    body: <p>This website does not intentionally use advertising cookies or cross-site tracking. Essential technical storage may be used by the hosting platform for security and operation. If analytics or other non-essential tracking is added later, this policy will be updated and any required consent will be requested.</p>,
+    body: <p>This website does not use advertising cookies or cross-site advertising trackers. If enabled for a deployment, Vercel Web Analytics measures page visits and site performance, and Sentry processes technical error and diagnostic events. These tools may receive information such as the page URL and browser or device details needed to understand usage or diagnose a fault. They are disabled unless configured by the site owner. Their providers may process data outside India under their own privacy terms. Do not include personal or sensitive information in URLs or diagnostic data; any consent required by applicable law must be obtained before enabling optional analytics.</p>,
   },
   {
     id: "rights",

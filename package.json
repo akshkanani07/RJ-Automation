@@ -11,12 +11,15 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
-    "hash-password": "tsx scripts/hash-password.ts"
+    "hash-password": "tsx scripts/hash-password.ts",
+    "test": "tsx --test tests/whatsapp.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.12",
     "@prisma/client": "^6.19.3",
+    "@sentry/nextjs": "^11.24.0",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
@@ -52,6 +55,15 @@
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "^8.0.2",
+      "effect": "^3.22.1"
+    },
+    "@vercel/blob": {
+      "@vercel/oidc": "^4.0.6"
+    }
   },
   "allowScripts": {
     "@prisma/client@6.19.3": true,

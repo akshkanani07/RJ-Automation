@@ -112,7 +112,7 @@ export function HomeSections({ projects }: { projects: ProjectRecord[] }) {
                   <span className="grid size-11 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={20} strokeWidth={1.8} /></span>
                   <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-[1.02rem] font-bold tracking-tight text-ink">{service.title}</h3>
                   <p className="mt-2.5 text-sm leading-6 text-slate-600">{service.description}</p>
-                  <p className="eyebrow mt-5 text-[0.57rem] text-slate-400">{service.tools.join(" · ")}</p>
+                  <p className="eyebrow mt-5 text-[0.57rem] text-slate-600">{service.tools.join(" · ")}</p>
                 </article>
               );
             })}

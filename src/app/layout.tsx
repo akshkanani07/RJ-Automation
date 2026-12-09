@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/site";
 import { SiteFooter } from "@/components/site-footer";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteFooter />
           <FloatingActions />
           <Toaster position="top-right" richColors />
+          {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "true" && <Analytics />}
         </TooltipProvider>
       </body>
     </html>

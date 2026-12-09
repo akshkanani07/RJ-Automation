@@ -58,9 +58,12 @@ Optional utilities:
 ```powershell
 npm run typecheck
 npm run lint
+npm test
 npm run build
 npx prisma studio
 ```
+
+`npm test` runs focused unit tests for the WhatsApp message builder and its input handling.
 
 ## Environment variables
 
@@ -81,12 +84,17 @@ npx prisma studio
 | `NEXT_PUBLIC_GITHUB_URL` | Optional | GitHub profile URL |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | Optional | Instagram profile URL |
 | `NEXT_PUBLIC_X_URL` | Optional | X profile URL |
+| `NEXT_PUBLIC_VERCEL_ANALYTICS` | Optional | Set to `true` to enable Vercel Web Analytics; disabled by default |
+| `NEXT_PUBLIC_SENTRY_DSN` | Optional | Sentry DSN for browser errors; leave empty to disable |
+| `SENTRY_DSN` | Optional | Sentry DSN for server and edge errors; leave empty to disable |
 | `BLOB_READ_WRITE_TOKEN` | Optional | Vercel Blob write token for hosted project-image uploads; Vercel OIDC is used when the project is connected to a Blob store |
 | `RESEND_API_KEY` | Optional | Resend API key for owner inquiry notifications |
 | `RESEND_FROM_EMAIL` | Optional | Sender address on a verified Resend domain |
 | `CONTACT_NOTIFICATION_EMAIL` | Optional | Owner email address that receives contact notifications |
 
 The contact form opens a pre-filled WhatsApp message; the visitor reviews it and presses send in WhatsApp. Inquiry details are stored in PostgreSQL when `DATABASE_URL` is available. If all three Resend variables are configured, an email notification is also sent to the owner. WhatsApp opening never waits on or depends on database/email availability. The owner can review the latest 50 stored inquiries under `/admin`, and can inspect or delete an inquiry there.
+
+Vercel Web Analytics is disabled unless `NEXT_PUBLIC_VERCEL_ANALYTICS=true` is set at build time and the Vercel project has Analytics enabled. Sentry browser and server error reporting are independently enabled by `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN`; use the same project DSN for both to capture errors from both runtimes. Sentry is configured not to collect visitor identity, cookies, headers, query values, request/response bodies, database values, or local variables. Error stacks and non-sensitive diagnostic metadata can still be sent; session replay and performance tracing are not enabled. Local development works without either service or any telemetry credentials.
 
 To change the owner's WhatsApp destination, update `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env` using international digits only. The shared configuration in `src/lib/site.ts` is the fallback for local development; UI components use the typed link builder in `src/lib/whatsapp.ts` rather than embedding a number.
 

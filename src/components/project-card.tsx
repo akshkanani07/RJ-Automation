@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
 
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden">
-      <Link href={`/work/${project.slug}`} className="relative block aspect-[1.55/1] overflow-hidden bg-[linear-gradient(135deg,#e7f6ef,#eef0ff_55%,#fff5df)]" aria-label={`Read case study: ${project.title}`}>
+      <Link href={`/work/${project.slug}`} className="relative block aspect-[1.55/1] overflow-hidden bg-[linear-gradient(135deg,#e7f6ef,#eef0ff_55%,#fff5df)]" aria-label={`Read case study: ${project.title}, ${project.isSample ? "Editable sample" : project.industry}`}>
         <Image
           src={project.coverImage || "/work-placeholder.svg"}
           alt=""
