@@ -4,6 +4,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Practical AI and workflow automation for growing businesses. Thoughtful systems, built and supported by one hands-on automation partner.",
+  areaServed: "India",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+91 6351770741",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "916351770741",

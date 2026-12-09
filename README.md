@@ -3,6 +3,7 @@
 A premium, responsive portfolio and owner-managed case-study site for an independent AI and workflow automation practice. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Prisma, and PostgreSQL.
 
 The public site intentionally uses one mixed theme: ink/navy hero and footer bands, warm ivory and cool-gray content sections, emerald actions, violet details, and small gold highlights. There is no theme toggle.
+The public site's structured service area is India. The site currently publishes English copy; a typed, English-only dictionary boundary is in place so additional locales can be added without changing the present URLs or default experience. Illustrative seed case studies are marked as examples and excluded from search indexing and the sitemap until replaced with verified work.
 
 ## Requirements
 

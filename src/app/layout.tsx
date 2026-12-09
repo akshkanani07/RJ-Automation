@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { FloatingActions } from "@/components/floating-actions";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { serviceList } from "@/lib/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -43,6 +44,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/opengraph-image"],
   },
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };
 
@@ -57,17 +59,17 @@ const structuredData = {
       ...(site.email ? { email: site.email } : {}),
       telephone: site.phone,
       description: site.description,
-      areaServed: "Worldwide",
+      areaServed: { "@type": "Country", name: site.areaServed },
     },
-    {
+    ...serviceList.map((service) => ({
       "@type": "Service",
-      "@id": `${site.url}/#automation-service`,
-      name: "AI and workflow automation",
-      serviceType: "Business process automation and software integration",
+      "@id": `${site.url}/#service-${service.icon}`,
+      name: service.title,
+      serviceType: service.title,
       provider: { "@id": `${site.url}/#organization` },
-      areaServed: "Worldwide",
-      description: site.description,
-    },
+      areaServed: { "@type": "Country", name: site.areaServed },
+      description: service.description,
+    })),
   ],
 };
 

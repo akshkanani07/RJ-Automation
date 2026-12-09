@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description: "Terms that apply to automation, AI, integration, and software services provided by RJ Automation.",
-};
+  pathname: "/terms",
+});
 
 const sections: LegalSection[] = [
   {

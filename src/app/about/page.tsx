@@ -3,11 +3,13 @@ import { Check, HeartHandshake, Lightbulb, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Meet the independent automation partner behind RJ Automation: practical systems, careful collaboration, and clear handovers.",
-};
+  pathname: "/about",
+});
 
 const principles = [
   { icon: Lightbulb, title: "Make the useful thing simple", description: "I look for the smallest dependable improvement before proposing a bigger system." },

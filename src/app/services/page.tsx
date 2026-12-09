@@ -3,11 +3,13 @@ import { Bot, Braces, Database, MessageCircle, Workflow, Zap } from "lucide-reac
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { serviceList } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
-  description: "AI workflow automation, chatbots, messaging integrations, lead routing, data operations, and custom internal tools.",
-};
+  description: "AI workflow automation, chatbots, messaging integrations, lead routing, data operations, and custom internal tools for businesses in India.",
+  pathname: "/services",
+});
 
 const icons = [Workflow, Bot, MessageCircle, Zap, Database, Braces, Workflow];
 const outcomes = [

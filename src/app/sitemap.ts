@@ -11,13 +11,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/" ? 1 : path === "/work" || path === "/services" ? 0.8 : 0.6,
   }));
   const projects = await getPublicProjects();
+  const projectEntries: MetadataRoute.Sitemap = projects
+    .filter((project) => project.published && !project.isSample)
+    .map((project) => ({
+      url: new URL(`/work/${encodeURIComponent(project.slug)}`, site.url).toString(),
+      lastModified: new Date(project.projectDate),
+      changeFrequency: "monthly",
+      priority: project.featured ? 0.7 : 0.5,
+    }));
+
   return [
     ...staticEntries,
-    ...projects.filter((project) => project.published).map((project) => ({
-      url: new URL(`/work/${project.slug}`, site.url).toString(),
-      lastModified: new Date(project.projectDate),
-      changeFrequency: "monthly" as const,
-      priority: project.featured ? 0.7 : 0.5,
-    })),
+    ...projectEntries,
   ];
 }

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: "How RJ Automation handles contact enquiries, project information, and personal data.",
-};
+  pathname: "/privacy",
+});
 
 const sections: LegalSection[] = [
   {

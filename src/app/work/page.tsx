@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { SectionHeading } from "@/components/section-heading";
 import { WorkFilters } from "@/components/work-filters";
 import { getPublicProjects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
-  description: "Explore practical AI and workflow automation case studies from RJ Automation.",
-};
+  description: "Explore practical AI and workflow automation case studies and clearly marked illustrative examples from RJ Automation.",
+  pathname: "/work",
+});
 
 export default async function WorkPage() {
   const projects = await getPublicProjects();

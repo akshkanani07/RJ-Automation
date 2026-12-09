@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { CalendarDays, Clock3, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Tell RJ Automation about the repetitive work you want to improve. Start with a no-pressure conversation.",
-};
+  pathname: "/contact",
+});
 
 export default function ContactPage() {
   return (
