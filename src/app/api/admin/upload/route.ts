@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { requestAddress, isRateLimited } from "@/lib/rate-limit";
+import { requestAddress, isRateLimited, RateLimitUnavailableError } from "@/lib/rate-limit";
 import { ImageUploadError, saveUploadedImage } from "@/lib/storage";
 import { isSameOriginRequest } from "@/lib/request-security";
 
@@ -13,8 +13,14 @@ export async function POST(request: Request) {
   if (!await getAdminSession()) {
     return NextResponse.json({ error: "Owner authentication is required." }, { status: 401 });
   }
-  if (isRateLimited(`admin-upload:${requestAddress(request)}`, 20, 60 * 60 * 1000)) {
-    return NextResponse.json({ error: "Upload limit reached. Try again later." }, { status: 429 });
+  try {
+    if (await isRateLimited(`admin-upload:${requestAddress(request)}`, 20, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Upload limit reached. Try again later." }, { status: 429 });
+    }
+  } catch (error: unknown) {
+    if (!(error instanceof RateLimitUnavailableError)) throw error;
+    console.error("Could not check the image upload rate limit.", error);
+    return NextResponse.json({ error: "Image uploads are temporarily unavailable. Please try again shortly." }, { status: 503 });
   }
   const length = Number(request.headers.get("content-length") || 0);
   if (length > 5 * 1024 * 1024 + 128 * 1024) {

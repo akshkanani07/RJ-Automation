@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { isRateLimited, requestAddress } from "@/lib/rate-limit";
+import { isRateLimited, RateLimitUnavailableError, requestAddress } from "@/lib/rate-limit";
 import { isSameOriginRequest } from "@/lib/request-security";
 import { z } from "zod";
 
@@ -14,8 +14,14 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!await getAdminSession()) {
     return NextResponse.json({ error: "Owner authentication is required." }, { status: 401 });
   }
-  if (isRateLimited(`admin-contact-delete:${requestAddress(_request)}`, 30, 60 * 60 * 1000)) {
-    return NextResponse.json({ error: "Too many delete requests. Try again later." }, { status: 429 });
+  try {
+    if (await isRateLimited(`admin-contact-delete:${requestAddress(_request)}`, 30, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many delete requests. Try again later." }, { status: 429 });
+    }
+  } catch (error: unknown) {
+    if (!(error instanceof RateLimitUnavailableError)) throw error;
+    console.error("Could not check the inquiry deletion rate limit.", error);
+    return NextResponse.json({ error: "Inquiry deletion is temporarily unavailable. Please try again shortly." }, { status: 503 });
   }
   if (!process.env.DATABASE_URL) {
     return NextResponse.json({ error: "Inquiry storage is not configured." }, { status: 503 });

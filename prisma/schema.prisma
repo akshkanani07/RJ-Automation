@@ -44,3 +44,10 @@ model ContactMessage {
 
   @@index([createdAt])
 }
+
+model AdminCredential {
+  id             String   @id @default("owner")
+  passwordHash   String?
+  sessionVersion Int      @default(0)
+  updatedAt      DateTime @updatedAt
+}

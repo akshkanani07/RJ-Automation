@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { after } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
 import { prisma } from "@/lib/prisma";
-import { isRateLimited, requestAddress } from "@/lib/rate-limit";
+import { isRateLimited, RateLimitUnavailableError, requestAddress } from "@/lib/rate-limit";
 import { sendInquiryNotification } from "@/lib/inquiry-notification";
 import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 
@@ -11,8 +11,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "This inquiry request could not be verified." }, { status: 403 });
   }
   const address = requestAddress(request);
-  if (isRateLimited(`contact:${address}`, 5, 10 * 60 * 1000)) {
-    return NextResponse.json({ error: "Too many messages in a short time. Please try again in a few minutes." }, { status: 429 });
+  try {
+    if (await isRateLimited(`contact:${address}`, 5, 10 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many messages in a short time. Please try again in a few minutes." }, { status: 429 });
+    }
+  } catch (error: unknown) {
+    if (!(error instanceof RateLimitUnavailableError)) throw error;
+    console.error("Could not check the contact form rate limit.", error);
+    return NextResponse.json({ error: "The contact form is temporarily unavailable. Please try again shortly." }, { status: 503 });
   }
 
   const body = await readJsonBody(request, 16 * 1024);
