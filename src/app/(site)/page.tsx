@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { HomeSections } from "@/components/sections/home";
 import { getFeaturedProjects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublishedTestimonials } from "@/lib/testimonials";
+import { getPublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Practical AI & workflow automation",
@@ -10,6 +12,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function Home() {
-  const projects = await getFeaturedProjects();
-  return <HomeSections projects={projects} />;
+  const [projects, testimonials, settings] = await Promise.all([
+    getFeaturedProjects(),
+    getPublishedTestimonials(),
+    getPublicSiteSettings(),
+  ]);
+  return <HomeSections projects={projects} testimonials={testimonials} aboutCopy={settings.aboutCopy} />;
 }

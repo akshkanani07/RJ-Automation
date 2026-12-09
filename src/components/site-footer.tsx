@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { site, serviceList } from "@/lib/site";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import type { PublicSiteSettings } from "@/lib/site-settings";
 
-export function SiteFooter() {
+export function SiteFooter({ settings }: { settings: PublicSiteSettings }) {
   const year = new Date().getFullYear();
 
   return (
@@ -41,6 +42,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm text-white/65">
               <li><Link href="/about" className="transition-colors hover:text-white">About</Link></li>
               <li><Link href="/work" className="transition-colors hover:text-white">Work</Link></li>
+              <li><Link href="/insights" className="transition-colors hover:text-white">Insights</Link></li>
               <li><Link href="/contact" className="transition-colors hover:text-white">Contact</Link></li>
             </ul>
             <h2 className="eyebrow mt-8 text-gold">Legal</h2>
@@ -52,9 +54,9 @@ export function SiteFooter() {
           <div>
             <h2 className="eyebrow text-gold">Get in touch</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/65">
-              {site.email && <li><a href={`mailto:${site.email}`} className="break-all transition-colors hover:text-white">{site.email}</a></li>}
-              {site.phone && <li><a href={`tel:${site.phone.replace(/\s+/g, "")}`} className="transition-colors hover:text-white">{site.phone}</a></li>}
-              <li>{site.location}</li>
+              {settings.email && <li><a href={`mailto:${settings.email}`} className="break-all transition-colors hover:text-white">{settings.email}</a></li>}
+              {settings.phone && <li><a href={`tel:${settings.phone.replace(/\s+/g, "")}`} className="transition-colors hover:text-white">{settings.phone}</a></li>}
+              <li>{settings.location}</li>
             </ul>
           </div>
         </div>

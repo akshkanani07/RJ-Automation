@@ -2,8 +2,10 @@ import { FloatingActions } from "@/components/floating-actions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { serviceList, site } from "@/lib/site";
+import { getPublicSiteSettings } from "@/lib/site-settings";
 
-const structuredData = {
+function createStructuredData(settings: Awaited<ReturnType<typeof getPublicSiteSettings>>) {
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -11,8 +13,8 @@ const structuredData = {
       "@id": `${site.url}/#organization`,
       name: site.name,
       url: site.url,
-      ...(site.email ? { email: site.email } : {}),
-      telephone: site.phone,
+      ...(settings.email ? { email: settings.email } : {}),
+      telephone: settings.phone,
       description: site.description,
       areaServed: { "@type": "Country", name: site.areaServed },
     },
@@ -26,9 +28,12 @@ const structuredData = {
       description: service.description,
     })),
   ],
-};
+  };
+}
 
-export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getPublicSiteSettings();
+  const structuredData = createStructuredData(settings);
   return (
     <div className="flex min-h-screen flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
@@ -37,7 +42,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       </a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       <FloatingActions />
     </div>
   );

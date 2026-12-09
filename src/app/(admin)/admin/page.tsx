@@ -9,7 +9,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ProjectRowActions } from "@/components/admin/project-row-actions";
-import { ContactInbox, type ContactInboxMessage } from "@/components/admin/contact-inbox";
 
 export const metadata: Metadata = {
   title: "Project dashboard",
@@ -21,17 +20,14 @@ export const dynamic = "force-dynamic";
 export default async function AdminDashboard() {
   const session = await requireAdmin();
   const projects = await getAdminProjects();
-  const contactMessages = process.env.DATABASE_URL
-    ? await prisma.contactMessage.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 50,
-    })
-    : [];
-  const messagesCount = process.env.DATABASE_URL ? await prisma.contactMessage.count() : 0;
-  const messages: ContactInboxMessage[] = contactMessages.map((message) => ({
-    ...message,
-    createdAt: message.createdAt.toISOString(),
-  }));
+  let messagesCount = 0;
+  if (process.env.DATABASE_URL) {
+    try {
+      messagesCount = await prisma.contactMessage.count();
+    } catch (error: unknown) {
+      console.error("Could not count stored website inquiries.", error);
+    }
+  }
   const publishedCount = projects.filter((project) => project.published).length;
   return (
     <section className="min-h-[75vh] bg-mist py-10 sm:py-14">
@@ -43,6 +39,7 @@ export default async function AdminDashboard() {
             <p className="mt-2 text-sm text-slate-500">Signed in as {session.login}. One place to keep every case study current.</p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link href="/admin/inquiries" className={buttonVariants({ variant: "outline", size: "default" }) + " h-11 gap-2 rounded-full px-5"}>View inquiries</Link>
             <Link href="/admin/projects/new" className={buttonVariants({ size: "default" }) + " h-11 gap-2 rounded-full px-5"}><Plus size={16} /> New project</Link>
           </div>
         </div>
@@ -98,7 +95,6 @@ export default async function AdminDashboard() {
             )}
           </CardContent>
         </Card>
-        <ContactInbox messages={messages} />
       </div>
     </section>
   );

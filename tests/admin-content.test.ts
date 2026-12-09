@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  inquiryUpdateSchema,
+  insightInputSchema,
+  testimonialInputSchema,
+} from "../src/lib/admin-content-schemas";
+import {
+  defaultPublicSiteSettings,
+  resolvePublicSiteSettings,
+} from "../src/lib/site-settings-defaults";
+
+test("testimonial publishing requires explicit client approval", () => {
+  const draft = testimonialInputSchema.safeParse({
+    name: "Client Name",
+    quote: "A real client-approved quote with enough detail.",
+    approvedByClient: false,
+    published: false,
+  });
+  const unapprovedPublish = testimonialInputSchema.safeParse({
+    name: "Client Name",
+    quote: "A real client-approved quote with enough detail.",
+    approvedByClient: false,
+    published: true,
+  });
+  const approvedPublish = testimonialInputSchema.safeParse({
+    name: "Client Name",
+    quote: "A real client-approved quote with enough detail.",
+    approvedByClient: true,
+    published: true,
+  });
+
+  assert.equal(draft.success, true);
+  assert.equal(unapprovedPublish.success, false);
+  assert.equal(approvedPublish.success, true);
+});
+
+test("public site content falls back to configured defaults for empty DB values", () => {
+  assert.deepEqual(resolvePublicSiteSettings(null), defaultPublicSiteSettings);
+  assert.deepEqual(resolvePublicSiteSettings({
+    contactEmail: "",
+    phone: "  ",
+    location: null,
+    workingHours: "",
+    aboutCopy: null,
+  }), defaultPublicSiteSettings);
+});
+
+test("public site content uses saved values without changing their text", () => {
+  const resolved = resolvePublicSiteSettings({
+    contactEmail: "owner@example.com",
+    phone: "+91 9876543210",
+    location: "Ahmedabad, India",
+    workingHours: "Weekdays, 10am–6pm",
+    aboutCopy: "I build careful systems for growing teams.",
+  });
+
+  assert.equal(resolved.email, "owner@example.com");
+  assert.equal(resolved.phone, "+91 9876543210");
+  assert.equal(resolved.location, "Ahmedabad, India");
+  assert.equal(resolved.workingHours, "Weekdays, 10am–6pm");
+  assert.equal(resolved.aboutCopy, "I build careful systems for growing teams.");
+});
+
+test("inquiry notes and insight drafts are validated", () => {
+  assert.equal(inquiryUpdateSchema.safeParse({ status: "CONTACTED", notes: "Call next week." }).success, true);
+  assert.equal(inquiryUpdateSchema.safeParse({ status: "WAITING", notes: "" }).success, false);
+  assert.equal(insightInputSchema.safeParse({
+    title: "Practical automation",
+    slug: "practical-automation",
+    excerpt: "A practical overview of building dependable automations.",
+    content: "## Start with the process\n\nWrite the workflow down before choosing a tool.",
+    seoTitle: "",
+    seoDescription: "",
+    published: false,
+  }).success, true);
+});

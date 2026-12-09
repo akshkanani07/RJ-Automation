@@ -3,6 +3,7 @@ import { CalendarDays, Clock3, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -10,7 +11,8 @@ export const metadata: Metadata = pageMetadata({
   pathname: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getPublicSiteSettings();
   return (
     <>
       <section className="dark-surface py-16 sm:py-20">
@@ -32,11 +34,12 @@ export default function ContactPage() {
             <div className="rounded-[1.75rem] bg-mist p-6 sm:p-8">
               <p className="eyebrow text-violet">DIRECT CONTACT</p>
               <div className="mt-5 space-y-4">
-                {site.phone && (
-                  <a href={`tel:${site.phone.replace(/\s+/g, "")}`} className="inline-flex min-h-11 items-center text-sm text-ink underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald">{site.phone}</a>
+                {settings.phone && (
+                  <a href={`tel:${settings.phone.replace(/\s+/g, "")}`} className="inline-flex min-h-11 items-center text-sm text-ink underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald">{settings.phone}</a>
                 )}
-                <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><MapPin size={17} /></span><span className="pt-2">{site.location}</span></div>
-                <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><Clock3 size={17} /></span><span className="pt-2">{site.workingHours}</span></div>
+                {settings.email && <a href={`mailto:${settings.email}`} className="inline-flex min-h-11 items-center text-sm text-ink underline-offset-4 hover:underline">{settings.email}</a>}
+                <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><MapPin size={17} /></span><span className="pt-2">{settings.location}</span></div>
+                <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><Clock3 size={17} /></span><span className="pt-2">{settings.workingHours}</span></div>
               </div>
             </div>
             <div className="overflow-hidden rounded-[1.75rem] border border-ink/8 bg-white p-6 shadow-sm sm:p-8">

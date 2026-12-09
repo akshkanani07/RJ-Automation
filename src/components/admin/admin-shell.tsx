@@ -11,7 +11,7 @@ const adminNavigation = [
   { label: "Projects", href: "/admin#projects", icon: FolderKanban },
   { label: "Inquiries", href: "/admin/inquiries", icon: MessageSquare },
   { label: "Testimonials", href: "/admin/testimonials", icon: Star },
-  { label: "Posts", href: "/admin/posts", icon: FileText },
+  { label: "Insights", href: "/admin/posts", icon: FileText },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ] as const;
 

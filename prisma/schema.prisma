@@ -7,6 +7,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
 model Project {
   id             String   @id @default(cuid())
   title          String
@@ -32,17 +38,57 @@ model Project {
 }
 
 model ContactMessage {
-  id                 String   @id @default(cuid())
-  name               String
-  email              String?
-  phone              String?
-  company            String?
-  service            String
-  budget             String?
-  message            String   @db.Text
-  createdAt          DateTime @default(now())
+  id        String        @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  company   String?
+  service   String
+  budget    String?
+  message   String        @db.Text
+  status    InquiryStatus @default(NEW)
+  notes     String?       @db.Text
+  createdAt DateTime      @default(now())
 
-  @@index([createdAt])
+  @@index([status, createdAt])
+}
+
+model Testimonial {
+  id               String   @id @default(cuid())
+  name             String
+  quote            String   @db.Text
+  approvedByClient Boolean  @default(false)
+  published        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([published, createdAt])
+}
+
+model InsightPost {
+  id             String    @id @default(cuid())
+  title          String
+  slug           String    @unique
+  excerpt        String    @db.Text
+  content        String    @db.Text
+  seoTitle       String?
+  seoDescription String?
+  published      Boolean   @default(false)
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+model SiteSettings {
+  id           String   @id @default("public")
+  contactEmail String?
+  phone        String?
+  location     String?
+  workingHours String?
+  aboutCopy    String?  @db.Text
+  updatedAt    DateTime @updatedAt
 }
 
 model AdminCredential {

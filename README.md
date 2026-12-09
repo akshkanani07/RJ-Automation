@@ -49,9 +49,11 @@ Open [http://localhost:3000](http://localhost:3000). Public pages show four clea
 For later schema changes, edit `prisma/schema.prisma`, then run:
 
 ```powershell
-npx prisma migrate dev --name describe-your-change
+npx prisma migrate dev
 npx prisma generate
 ```
+
+The current admin content migration adds inquiry statuses and private notes, testimonials, Insights posts, and editable public site settings. Existing inquiries keep their data and receive the `NEW` status. The migration is additive. This code change does not run it against your configured database; apply it with `npx prisma migrate deploy` after reviewing the target.
 
 Optional utilities:
 
@@ -65,7 +67,7 @@ npm run reset-password
 npx prisma studio
 ```
 
-`npm test` runs focused unit tests for the WhatsApp message builder, TOTP verification, and local rate limiting.
+`npm test` runs focused unit tests for the WhatsApp message builder, TOTP verification, local rate limiting, approval-gated testimonials, and public-settings fallback behavior.
 `npm run totp-setup` prints an authenticator QR code and a new secret; it does not edit `.env`.
 `npm run reset-password` is interactive and clears the database password override only after you type `RESET`.
 
@@ -99,7 +101,7 @@ npx prisma studio
 | `RESEND_FROM_EMAIL` | Optional | Sender address on a verified Resend domain |
 | `CONTACT_NOTIFICATION_EMAIL` | Optional | Owner email address that receives contact notifications |
 
-The contact form opens a pre-filled WhatsApp message; the visitor reviews it and presses send in WhatsApp. Inquiry details are stored in PostgreSQL when `DATABASE_URL` is available. If all three Resend variables are configured, an email notification is also sent to the owner. WhatsApp opening never waits on or depends on database/email availability. The owner can review the latest 50 stored inquiries under `/admin`, and can inspect or delete an inquiry there.
+The contact form opens a pre-filled WhatsApp message; the visitor reviews it and presses send in WhatsApp. Inquiry details are stored in PostgreSQL when `DATABASE_URL` is available. If all three Resend variables are configured, an email notification is also sent to the owner. WhatsApp opening never waits on or depends on database/email availability. The owner can manage inquiries at `/admin/inquiries`: search and filter them, set `NEW`, `CONTACTED`, or `CLOSED`, add private notes, and export matching records as CSV.
 
 Vercel Web Analytics is disabled unless `NEXT_PUBLIC_VERCEL_ANALYTICS=true` is set at build time and the Vercel project has Analytics enabled. Sentry browser and server error reporting are independently enabled by `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN`; use the same project DSN for both to capture errors from both runtimes. Sentry is configured not to collect visitor identity, cookies, headers, query values, request/response bodies, database values, or local variables. Error stacks and non-sensitive diagnostic metadata can still be sent; session replay and performance tracing are not enabled. Local development works without either service or any telemetry credentials.
 
@@ -125,9 +127,12 @@ Contact, login, password-change, upload, and inquiry-delete rate limits use Upst
 - If `ADMIN_TOTP_SECRET` is set, sign-in also requires a six-digit authenticator code. TOTP uses 30-second periods with one-step clock tolerance on either side. Generate a secret and terminal QR code with `npm run totp-setup`, then add the printed secret to `.env` and your deployment environment. Keep it private; TOTP remains disabled when the variable is empty.
 - Authenticator attempts are rate-limited by account as well as by client address. Login and password changes are rate-limited the same way.
 - Change the owner password at `/admin/settings`. A new password must be at least 12 characters and requires the current password. The bcrypt hash is stored in PostgreSQL, all active sessions are invalidated, and the next sign-in must use the new password. `ADMIN_PASSWORD_HASH` remains the fallback if the database override is cleared.
+- Edit public contact details, location, working hours, and short about copy at `/admin/settings`. Values are stored in PostgreSQL. If the database is empty or unavailable, public pages use the fallback values in `src/lib/site.ts`; authentication secrets and integration URLs are never stored in these public settings.
 - To recover from a forgotten database password override, run `npm run reset-password` against the configured database and type `RESET` at the confirmation prompt. This clears the override, invalidates sessions, and restores sign-in to `ADMIN_PASSWORD_HASH`.
 - `/admin/*` is guarded by the Next.js request proxy and server pages verify the session and current password version again. Project, image, inquiry, and password mutation APIs independently re-check the owner session.
 - Use **New project** to add a draft. The editor supports editable slugs, markdown write/preview fields, tool tags, cover image URLs or uploads, screenshots, demo links, featured status, and publishing.
+- Manage client feedback at `/admin/testimonials`. A testimonial cannot be published unless you confirm that the client approved both the quote and name. The public home page remains free of testimonials until at least one approved item is published; no sample testimonials are seeded.
+- Write articles at `/admin/posts` using Markdown. Save as a draft or publish when ready. Only published articles appear at `/insights` and in `sitemap.xml`; drafts are not publicly queryable or included in search discovery.
 - Draft projects are not returned by public portfolio queries. Publishing and featured state can be changed from the dashboard. Deletion requires confirmation.
 - Project creates, edits, publish/draft changes, featured changes, and deletions revalidate the home page, portfolio, case-study pages, and sitemap. Public changes appear on the next request without rebuilding or redeploying.
 - Four seed entries demonstrate the requested jewellery, bakery, diamond-stock, and travel workflows. They are marked as **Editable sample** in the UI and database. Replace them with accurate, client-approved case studies and verified outcome metrics before presenting them as client work.
@@ -163,7 +168,7 @@ src/
   components/          Site shell, section components, admin screens, shadcn/ui
   lib/                 Site config, Prisma access, auth, validation, storage
 prisma/
-  schema.prisma        Project and contact-message models
+  schema.prisma        Projects, inquiries, testimonials, insights, and settings
   seed.ts              Editable example projects
 scripts/
   hash-password.ts     Interactive bcrypt password-hash utility

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, LoaderCircle, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { inquiryStatusSchema } from "@/lib/admin-content-schemas";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,12 +25,14 @@ export type ContactInboxMessage = {
   service: string;
   budget: string | null;
   message: string;
+  status: "NEW" | "CONTACTED" | "CLOSED";
+  notes: string | null;
   createdAt: string;
 };
 
-export function ContactInbox({ messages }: { messages: ContactInboxMessage[] }) {
+export function ContactInbox({ messages, total }: { messages: ContactInboxMessage[]; total: number }) {
   return (
-    <section className="mt-8" aria-labelledby="contact-inbox-heading">
+    <section aria-labelledby="contact-inbox-heading">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow text-violet">PRIVATE / OWNER ONLY</p>
@@ -37,7 +40,7 @@ export function ContactInbox({ messages }: { messages: ContactInboxMessage[] }) 
             Website inquiries
           </h2>
         </div>
-        <p className="text-xs text-slate-500">Showing the latest {messages.length} stored inquiries</p>
+        <p className="text-xs text-slate-500">Showing {messages.length} of {total} inquiries</p>
       </div>
 
       {messages.length ? (
@@ -58,6 +61,8 @@ function ContactMessageCard({ message }: { message: ContactInboxMessage }) {
   const router = useRouter();
   const [dialogMode, setDialogMode] = useState<"details" | "delete" | null>(null);
   const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<ContactInboxMessage["status"]>(message.status);
+  const [notes, setNotes] = useState(message.notes ?? "");
   const date = new Intl.DateTimeFormat("en-IN", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -84,6 +89,28 @@ function ContactMessageCard({ message }: { message: ContactInboxMessage }) {
     }
   }
 
+  async function saveUpdates() {
+    setBusy(true);
+    try {
+      const response = await fetch(`/api/admin/contact-messages/${encodeURIComponent(message.id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, notes }),
+      });
+      const result = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(result.error || "Inquiry could not be updated.");
+      toast.success("Inquiry updated.");
+      setDialogMode(null);
+      router.refresh();
+    } catch (error: unknown) {
+      toast.error("Could not update inquiry", {
+        description: error instanceof Error ? error.message : "Please try again.",
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <article className="rounded-2xl border border-ink/8 bg-white p-5 shadow-sm sm:p-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
@@ -91,6 +118,7 @@ function ContactMessageCard({ message }: { message: ContactInboxMessage }) {
           <h3 className="truncate font-semibold text-ink">{message.name}</h3>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{message.service}</Badge>
+            <Badge variant={message.status === "CLOSED" ? "outline" : "secondary"}>{message.status}</Badge>
             {message.budget && <span className="text-xs text-slate-500">{message.budget}</span>}
           </div>
         </div>
@@ -103,7 +131,11 @@ function ContactMessageCard({ message }: { message: ContactInboxMessage }) {
           {message.email && <a className="break-all hover:text-ink hover:underline" href={`mailto:${message.email}`}>{message.email}</a>}
           {message.company && <span>{message.company}</span>}
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={() => setDialogMode("details")}>
+        <Button type="button" variant="outline" size="sm" onClick={() => {
+          setStatus(message.status);
+          setNotes(message.notes ?? "");
+          setDialogMode("details");
+        }}>
           <Eye size={14} /> View
         </Button>
       </div>
@@ -126,9 +158,41 @@ function ContactMessageCard({ message }: { message: ContactInboxMessage }) {
                 <h4 className="text-sm font-semibold text-ink">Requirement</h4>
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">{message.message}</p>
               </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-medium text-ink">
+                  Status
+                  <select
+                    value={status}
+                    onChange={(event) => {
+                      const parsed = inquiryStatusSchema.safeParse(event.target.value);
+                      if (parsed.success) setStatus(parsed.data);
+                    }}
+                    className="h-10 rounded-lg border border-ink/15 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+                  >
+                    <option value="NEW">New</option>
+                    <option value="CONTACTED">Contacted</option>
+                    <option value="CLOSED">Closed</option>
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium text-ink sm:col-span-2">
+                  Private owner notes
+                  <textarea
+                    value={notes}
+                    onChange={(event) => setNotes(event.target.value)}
+                    maxLength={5000}
+                    rows={4}
+                    className="w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm leading-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+                    placeholder="Add follow-up context for yourself"
+                  />
+                </label>
+              </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setDialogMode(null)}>Close</Button>
-                <Button type="button" variant="destructive" onClick={() => setDialogMode("delete")}>
+                <Button type="button" disabled={busy} onClick={() => void saveUpdates()}>
+                  {busy ? <LoaderCircle size={14} className="animate-spin" /> : null}
+                  Save updates
+                </Button>
+                <Button type="button" variant="destructive" disabled={busy} onClick={() => setDialogMode("delete")}>
                   <Trash2 size={14} /> Delete
                 </Button>
               </DialogFooter>

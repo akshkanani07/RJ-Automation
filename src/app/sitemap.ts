@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getPublicProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { getPublishedInsights } from "@/lib/insights";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["/", "/services", "/work", "/about", "/contact", "/terms", "/privacy"];
+  const paths = ["/", "/services", "/work", "/insights", "/about", "/contact", "/terms", "/privacy"];
   const staticEntries: MetadataRoute.Sitemap = paths.map((path) => ({
     url: new URL(path, site.url).toString(),
     lastModified: new Date(),
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/" ? 1 : path === "/work" || path === "/services" ? 0.8 : 0.6,
   }));
   const projects = await getPublicProjects();
+  const insights = await getPublishedInsights();
   const projectEntries: MetadataRoute.Sitemap = projects
     .filter((project) => project.published && !project.isSample)
     .map((project) => ({
@@ -19,9 +21,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: project.featured ? 0.7 : 0.5,
     }));
+  const insightEntries: MetadataRoute.Sitemap = insights.map((post) => ({
+    url: new URL(`/insights/${encodeURIComponent(post.slug)}`, site.url).toString(),
+    lastModified: post.publishedAt ?? post.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
 
   return [
     ...staticEntries,
     ...projectEntries,
+    ...insightEntries,
   ];
 }

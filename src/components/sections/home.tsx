@@ -8,6 +8,7 @@ import { WorkflowVisual } from "@/components/sections/workflow-visual";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { processSteps, serviceList, site } from "@/lib/site";
 import type { ProjectRecord } from "@/lib/sample-projects";
+import type { PublishedTestimonial } from "@/lib/testimonials";
 
 const iconMap = {
   workflow: Workflow,
@@ -42,7 +43,15 @@ const faqs = [
   },
 ];
 
-export function HomeSections({ projects }: { projects: ProjectRecord[] }) {
+export function HomeSections({
+  projects,
+  testimonials,
+  aboutCopy,
+}: {
+  projects: ProjectRecord[];
+  testimonials: PublishedTestimonial[];
+  aboutCopy: string;
+}) {
   return (
     <>
       <section className="dark-surface relative overflow-hidden">
@@ -164,12 +173,37 @@ export function HomeSections({ projects }: { projects: ProjectRecord[] }) {
           <div className="max-w-xl">
             <p className="eyebrow text-emerald-800">One point of contact</p>
             <h2 className="display-heading mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">Built with care. Handed over with confidence.</h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">RJ Automation is an independent practice. I keep projects deliberately collaborative, explain the decisions as we go, and make sure you can run what I build without needing me in the room.</p>
+            <p className="mt-5 text-base leading-7 text-slate-600">{aboutCopy}</p>
             <p className="mt-5 text-xs leading-5 text-slate-500">I don’t publish invented testimonials. Client feedback is shared here only with permission.</p>
             <Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">Meet your automation partner <ArrowRight size={15} /></Link>
           </div>
         </div>
       </section>
+
+      {testimonials.length > 0 && (
+        <section className="bg-white py-20 sm:py-24">
+          <div className="section-wrap">
+            <SectionHeading
+              eyebrow="CLIENT-APPROVED FEEDBACK"
+              title="Shared with permission."
+              description="Every testimonial shown here has been approved by the client before publication."
+              centered
+            />
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {testimonials.map((testimonial) => (
+                <figure key={testimonial.id} className="surface-card flex h-full flex-col p-7">
+                  <blockquote className="flex-1 text-base leading-7 text-slate-700">
+                    “{testimonial.quote}”
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-ink/8 pt-4 text-sm font-semibold text-ink">
+                    {testimonial.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-mist py-20 sm:py-24">
         <div className="section-wrap grid gap-12 md:grid-cols-[0.75fr_1.25fr]">

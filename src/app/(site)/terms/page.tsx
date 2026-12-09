@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
-import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublicSiteSettings, type PublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
@@ -9,7 +9,8 @@ export const metadata: Metadata = pageMetadata({
   pathname: "/terms",
 });
 
-const sections: LegalSection[] = [
+function getSections(settings: PublicSiteSettings): LegalSection[] {
+  return [
   {
     id: "services",
     title: "1. Services and scope",
@@ -68,10 +69,12 @@ const sections: LegalSection[] = [
   {
     id: "contact",
     title: "12. Contact",
-    body: <p>Questions about these terms can be sent to <a href={site.email ? `mailto:${site.email}` : `tel:${site.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{site.email || site.phone}</a>.</p>,
+    body: <p>Questions about these terms can be sent to <a href={settings.email ? `mailto:${settings.email}` : `tel:${settings.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{settings.email || settings.phone}</a>.</p>,
   },
-];
+  ];
+}
 
-export default function TermsPage() {
-  return <LegalPage title="Terms & Conditions" eyebrow="LEGAL / TERMS OF SERVICE" intro="These terms explain how independent consulting and build engagements with RJ Automation work. A project proposal may add details for the specific work you commission." sections={sections} />;
+export default async function TermsPage() {
+  const settings = await getPublicSiteSettings();
+  return <LegalPage title="Terms & Conditions" eyebrow="LEGAL / TERMS OF SERVICE" intro="These terms explain how independent consulting and build engagements with RJ Automation work. A project proposal may add details for the specific work you commission." sections={getSections(settings)} />;
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal-page";
-import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublicSiteSettings, type PublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
@@ -9,16 +9,17 @@ export const metadata: Metadata = pageMetadata({
   pathname: "/privacy",
 });
 
-const sections: LegalSection[] = [
+function getSections(settings: PublicSiteSettings): LegalSection[] {
+  return [
   {
     id: "controller",
     title: "1. Who is responsible",
-    body: <p>RJ Automation is an independent automation and software practice based in India. For privacy questions or requests, contact <a href={site.email ? `mailto:${site.email}` : `tel:${site.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{site.email || site.phone}</a>.</p>,
+    body: <p>RJ Automation is an independent automation and software practice based in India. For privacy questions or requests, contact <a href={settings.email ? `mailto:${settings.email}` : `tel:${settings.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{settings.email || settings.phone}</a>.</p>,
   },
   {
     id: "information",
     title: "2. Information collected",
-    body: <><p>When you use the contact form, we collect the details you choose to provide: name, email, optional phone number and company, the service you are interested in, an optional budget range, and your message. Messages are stored in the project database so they can be answered and managed.</p><p>When we work together, we may also process business contact details, project requirements, and limited system or test data that you authorise us to access. Please do not send passwords, API keys, payment details, or sensitive customer information through the public website.</p><p>Basic technical information may be processed by the hosting provider to deliver and secure the website.</p></>,
+    body: <><p>When you use the contact form, we collect the details you choose to provide: name, email, optional phone number and company, the service you are interested in, an optional budget range, and your message. Messages are stored in the project database so they can be answered and managed; the owner may add an internal follow-up status and private notes.</p><p>When we work together, we may also process business contact details, project requirements, and limited system or test data that you authorise us to access. Please do not send passwords, API keys, payment details, or sensitive customer information through the public website.</p><p>Basic technical information may be processed by the hosting provider to deliver and secure the website.</p></>,
   },
   {
     id: "purposes",
@@ -53,7 +54,7 @@ const sections: LegalSection[] = [
   {
     id: "rights",
     title: "9. Your choices and rights",
-    body: <p>You may ask to access, correct, or delete personal information held about you, or object to or restrict certain processing, subject to applicable law and legitimate recordkeeping requirements. You may also raise a concern with the relevant data-protection authority. To make a request, contact <a href={site.email ? `mailto:${site.email}` : `tel:${site.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{site.email || site.phone}</a>; reasonable identity checks may be needed.</p>,
+    body: <p>You may ask to access, correct, or delete personal information held about you, or object to or restrict certain processing, subject to applicable law and legitimate recordkeeping requirements. You may also raise a concern with the relevant data-protection authority. To make a request, contact <a href={settings.email ? `mailto:${settings.email}` : `tel:${settings.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{settings.email || settings.phone}</a>; reasonable identity checks may be needed.</p>,
   },
   {
     id: "children",
@@ -68,10 +69,12 @@ const sections: LegalSection[] = [
   {
     id: "contact",
     title: "12. Contact",
-    body: <p>For privacy questions or a request about your information, contact <a href={site.email ? `mailto:${site.email}` : `tel:${site.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{site.email || site.phone}</a>.</p>,
+    body: <p>For privacy questions or a request about your information, contact <a href={settings.email ? `mailto:${settings.email}` : `tel:${settings.phone.replace(/\s+/g, "")}`} className="font-semibold text-emerald-800 underline underline-offset-4">{settings.email || settings.phone}</a>.</p>,
   },
-];
+  ];
+}
 
-export default function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" eyebrow="LEGAL / PRIVACY" intro="This policy describes how information is handled when you browse the RJ Automation website, submit an enquiry, or engage the practice for services." sections={sections} />;
+export default async function PrivacyPage() {
+  const settings = await getPublicSiteSettings();
+  return <LegalPage title="Privacy Policy" eyebrow="LEGAL / PRIVACY" intro="This policy describes how information is handled when you browse the RJ Automation website, submit an enquiry, or engage the practice for services." sections={getSections(settings)} />;
 }

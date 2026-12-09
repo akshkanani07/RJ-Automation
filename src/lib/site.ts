@@ -4,6 +4,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Practical AI and workflow automation for growing businesses. Thoughtful systems, built and supported by one hands-on automation partner.",
+  aboutCopy:
+    "I help growing businesses connect their tools, put AI to practical work, and make repetitive operations feel lighter—with systems your team can understand and own.",
   areaServed: "India",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+91 6351770741",
@@ -29,6 +31,7 @@ export const navigation = [
   { label: "Services", href: "/#services" },
   { label: "How it works", href: "/#process" },
   { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

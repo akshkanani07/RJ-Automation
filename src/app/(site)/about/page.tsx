@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -17,7 +18,8 @@ const principles = [
   { icon: ShieldCheck, title: "Keep people in control", description: "AI can draft, sort, and surface context. Important decisions still have a visible human checkpoint." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getPublicSiteSettings();
   return (
     <>
       <section className="dark-surface py-20 sm:py-28">
@@ -25,7 +27,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow text-gold">ABOUT / THE PERSON BEHIND THE WORK</p>
             <h1 className="display-heading mt-5 text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">Automation should feel like a thoughtful teammate.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-white/65">I started RJ Automation to help teams spend less time moving information between tools and more time doing the work that matters. You work directly with me—no hand-offs, no mystery process.</p>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-white/65">{settings.aboutCopy}</p>
           </div>
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.05] p-7 sm:p-9">
             <div className="absolute -right-10 -top-14 size-48 rounded-full bg-violet/20 blur-3xl" />
