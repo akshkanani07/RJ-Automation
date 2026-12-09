@@ -67,8 +67,11 @@ export default function ServicesPage() {
       <section className="bg-mist py-16">
         <div className="section-wrap flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div className="max-w-2xl">
-            <p className="eyebrow text-emerald-800">NOT SURE WHAT TO ASK FOR?</p>
-            <h2 className="display-heading mt-3 text-3xl font-semibold text-ink">Describe the part of the day that gets repeated.</h2>
+            <p className="eyebrow text-emerald-800">GET A QUICK BASELINE</p>
+            <h2 className="display-heading mt-3 text-3xl font-semibold text-ink">See what the repeat work may be costing.</h2>
+            <Link href="/automation-roi" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald px-5 text-sm font-semibold text-ink transition-colors hover:bg-emerald/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2">
+              Estimate your ROI <ArrowRight size={15} />
+            </Link>
           </div>
           <WhatsAppButton size="lg" className="shrink-0" />
         </div>

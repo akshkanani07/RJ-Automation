@@ -3,7 +3,7 @@
 A premium, responsive portfolio and owner-managed case-study site for an independent AI and workflow automation practice. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Prisma, and PostgreSQL.
 
 The public site intentionally uses one mixed theme: ink/navy hero and footer bands, warm ivory and cool-gray content sections, emerald actions, violet details, and small gold highlights. There is no theme toggle.
-The public site's structured service area is India. Each service has a dedicated `/services/[slug]` page with tailored metadata, Service structured data, deliverables, tools, and typical outcomes. The site currently publishes English copy; a typed, English-only dictionary boundary is in place so additional locales can be added without changing the present URLs or default experience. Illustrative seed case studies are marked as examples and excluded from search indexing and the sitemap until replaced with verified work.
+The public site's structured service area is India. Each service has a dedicated `/services/[slug]` page with tailored metadata, Service structured data, deliverables, tools, and typical outcomes. The `/automation-roi` calculator estimates recovered time and first-year labor value from visitor-entered assumptions; calculations stay in the browser and are not submitted. The site currently publishes English copy; a typed, English-only dictionary boundary is in place so additional locales can be added without changing the present URLs or default experience. Illustrative seed case studies are marked as examples and excluded from search indexing and the sitemap until replaced with verified work.
 
 ## Requirements
 

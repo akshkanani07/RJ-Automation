@@ -4,7 +4,7 @@ import { serviceList, site } from "@/lib/site";
 import { getPublishedInsights } from "@/lib/insights";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["/", "/services", "/work", "/insights", "/about", "/contact", "/terms", "/privacy"];
+  const paths = ["/", "/services", "/automation-roi", "/work", "/insights", "/about", "/contact", "/terms", "/privacy"];
   const staticEntries: MetadataRoute.Sitemap = paths.map((path) => ({
     url: new URL(path, site.url).toString(),
     lastModified: new Date(),
