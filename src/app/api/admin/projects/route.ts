@@ -5,6 +5,20 @@ import { projectInputSchema } from "@/lib/project-validation";
 import { revalidateProjectPages } from "@/lib/revalidate-projects";
 import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 import { z } from "zod";
+import { Prisma } from "@prisma/client";
+
+function projectWriteError(error: unknown, action: string) {
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2002") {
+      return NextResponse.json({ error: "That project URL is already in use. Choose a different slug." }, { status: 409 });
+    }
+    if (error.code === "P2025") {
+      return NextResponse.json({ error: "Project not found. Refresh the dashboard and try again." }, { status: 404 });
+    }
+  }
+  console.error(`Could not ${action} project.`, error);
+  return NextResponse.json({ error: "The project could not be saved. Please try again." }, { status: 500 });
+}
 
 function unauthorized() {
   return NextResponse.json({ error: "Owner authentication is required." }, { status: 401 });
@@ -21,28 +35,32 @@ export async function POST(request: Request) {
   }
   const project = parsed.data;
   if (project.id) return NextResponse.json({ error: "A new project cannot include an ID." }, { status: 400 });
-  const created = await prisma.project.create({
-    data: {
-      title: project.title,
-      slug: project.slug,
-      industry: project.industry,
-      description: project.description,
-      coverImage: project.coverImage || null,
-      problem: project.problem,
-      solution: project.solution,
-      resultHeadline: project.resultHeadline,
-      resultDetails: project.resultDetails,
-      tools: project.tools,
-      demoVideoUrl: project.demoVideoUrl || null,
-      screenshots: project.screenshots,
-      featured: project.featured,
-      published: project.status === "published",
-      isSample: false,
-      projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
-    },
-  });
-  revalidateProjectPages([created.slug]);
-  return NextResponse.json({ success: true, id: created.id }, { status: 201 });
+  try {
+    const created = await prisma.project.create({
+      data: {
+        title: project.title,
+        slug: project.slug,
+        industry: project.industry,
+        description: project.description,
+        coverImage: project.coverImage || null,
+        problem: project.problem,
+        solution: project.solution,
+        resultHeadline: project.resultHeadline,
+        resultDetails: project.resultDetails,
+        tools: project.tools,
+        demoVideoUrl: project.demoVideoUrl || null,
+        screenshots: project.screenshots,
+        featured: project.featured,
+        published: project.status === "published",
+        isSample: project.isSample,
+        projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
+      },
+    });
+    revalidateProjectPages([created.slug]);
+    return NextResponse.json({ success: true, id: created.id }, { status: 201 });
+  } catch (error: unknown) {
+    return projectWriteError(error, "create");
+  }
 }
 
 export async function PUT(request: Request) {
@@ -56,33 +74,38 @@ export async function PUT(request: Request) {
   }
   const project = parsed.data;
   if (!project.id) return NextResponse.json({ error: "Project ID is required." }, { status: 400 });
-  const existing = await prisma.project.findUnique({
-    where: { id: project.id },
-    select: { slug: true },
-  });
-  if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
-  const updated = await prisma.project.update({
-    where: { id: project.id },
-    data: {
-      title: project.title,
-      slug: project.slug,
-      industry: project.industry,
-      description: project.description,
-      coverImage: project.coverImage || null,
-      problem: project.problem,
-      solution: project.solution,
-      resultHeadline: project.resultHeadline,
-      resultDetails: project.resultDetails,
-      tools: project.tools,
-      demoVideoUrl: project.demoVideoUrl || null,
-      screenshots: project.screenshots,
-      featured: project.featured,
-      published: project.status === "published",
-      projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
-    },
-  });
-  revalidateProjectPages([existing.slug, updated.slug]);
-  return NextResponse.json({ success: true, id: updated.id });
+  try {
+    const existing = await prisma.project.findUnique({
+      where: { id: project.id },
+      select: { slug: true },
+    });
+    if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    const updated = await prisma.project.update({
+      where: { id: project.id },
+      data: {
+        title: project.title,
+        slug: project.slug,
+        industry: project.industry,
+        description: project.description,
+        coverImage: project.coverImage || null,
+        problem: project.problem,
+        solution: project.solution,
+        resultHeadline: project.resultHeadline,
+        resultDetails: project.resultDetails,
+        tools: project.tools,
+        demoVideoUrl: project.demoVideoUrl || null,
+        screenshots: project.screenshots,
+        featured: project.featured,
+        published: project.status === "published",
+        isSample: project.isSample,
+        projectDate: new Date(`${project.projectDate}T00:00:00.000Z`),
+      },
+    });
+    revalidateProjectPages([existing.slug, updated.slug]);
+    return NextResponse.json({ success: true, id: updated.id });
+  } catch (error: unknown) {
+    return projectWriteError(error, "update");
+  }
 }
 
 const mutationSchema = z.discriminatedUnion("action", [
@@ -99,20 +122,24 @@ export async function PATCH(request: Request) {
   const parsed = mutationSchema.safeParse(body.value);
   if (!parsed.success) return NextResponse.json({ error: "Invalid project action." }, { status: 400 });
 
-  const existing = await prisma.project.findUnique({
-    where: { id: parsed.data.id },
-    select: { slug: true },
-  });
-  if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
-
-  if (parsed.data.action === "delete") {
-    await prisma.project.delete({ where: { id: parsed.data.id } });
-  } else {
-    await prisma.project.update({
+  try {
+    const existing = await prisma.project.findUnique({
       where: { id: parsed.data.id },
-      data: { [parsed.data.action]: parsed.data.value },
+      select: { slug: true },
     });
+    if (!existing) return NextResponse.json({ error: "Project not found." }, { status: 404 });
+
+    if (parsed.data.action === "delete") {
+      await prisma.project.delete({ where: { id: parsed.data.id } });
+    } else {
+      await prisma.project.update({
+        where: { id: parsed.data.id },
+        data: { [parsed.data.action]: parsed.data.value },
+      });
+    }
+    revalidateProjectPages([existing.slug]);
+    return NextResponse.json({ success: true });
+  } catch (error: unknown) {
+    return projectWriteError(error, parsed.data.action);
   }
-  revalidateProjectPages([existing.slug]);
-  return NextResponse.json({ success: true });
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { site, navigation } from "@/lib/site";
@@ -32,6 +33,13 @@ function BrandMark() {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  function isActive(href: string, label: string) {
+    const path = href.split("#")[0] || "/";
+    if (path === "/") return pathname === "/" && label === "Services";
+    return pathname === path;
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/50 bg-ivory/85 backdrop-blur-xl">
@@ -39,7 +47,7 @@ export function SiteHeader() {
         <BrandMark />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <Link key={item.label} href={item.href} className="inline-flex min-h-11 items-center text-[0.83rem] font-medium text-slate-600 transition-colors hover:text-ink">
+            <Link key={item.label} href={item.href} aria-current={isActive(item.href, item.label) ? "page" : undefined} className={"inline-flex min-h-11 items-center text-[0.83rem] font-medium transition-colors hover:text-ink " + (isActive(item.href, item.label) ? "text-emerald-800" : "text-slate-600")}>
               {item.label}
             </Link>
           ))}
@@ -70,7 +78,8 @@ export function SiteHeader() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-3 text-base font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-current={isActive(item.href, item.label) ? "page" : undefined}
+                  className={"min-h-11 rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-white/10 hover:text-white " + (isActive(item.href, item.label) ? "bg-white/10 text-white" : "text-white/85")}
                 >
                   {item.label}
                 </Link>

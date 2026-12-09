@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
 import { canOptimizeImage } from "@/lib/image-optimization";
 import { pageMetadata } from "@/lib/page-metadata";
+import { MarkdownContent } from "@/components/markdown-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -67,12 +68,12 @@ export default async function CaseStudyPage({ params }: Props) {
               <section>
                 <p className="eyebrow text-emerald-800">THE CHALLENGE</p>
                 <h2 className="display-heading mt-3 text-2xl font-semibold text-ink">Problem</h2>
-                <p className="mt-4 whitespace-pre-line text-base leading-8 text-slate-600">{project.problem}</p>
+                <MarkdownContent content={project.problem} className="mt-4 text-base" />
               </section>
               <section>
                 <p className="eyebrow text-emerald-800">THE APPROACH</p>
                 <h2 className="display-heading mt-3 text-2xl font-semibold text-ink">Solution</h2>
-                <p className="mt-4 whitespace-pre-line text-base leading-8 text-slate-600">{project.solution}</p>
+                <MarkdownContent content={project.solution} className="mt-4 text-base" />
               </section>
               {project.screenshots.length > 0 && (
                 <section>
@@ -94,7 +95,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm">
                 <p className="eyebrow text-emerald-800">{project.isSample ? "ILLUSTRATIVE OUTCOME" : "THE RESULT"}</p>
                 <p className="display-heading mt-4 text-2xl font-semibold leading-snug text-ink">{project.resultHeadline}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{project.resultDetails}</p>
+                <MarkdownContent content={project.resultDetails} className="mt-3 text-sm" />
                 {project.isSample && <p className="mt-4 rounded-xl bg-[#fff9eb] p-3 text-xs leading-5 text-[#805b1c]">Sample case study: replace with a verified result and client-approved details.</p>}
               </div>
               <div className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm">

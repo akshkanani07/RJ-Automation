@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { LogoutButton } from "@/components/admin/logout-button";
 import { ProjectRowActions } from "@/components/admin/project-row-actions";
 import { ContactInbox, type ContactInboxMessage } from "@/components/admin/contact-inbox";
 
@@ -45,7 +44,6 @@ export default async function AdminDashboard() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/admin/projects/new" className={buttonVariants({ size: "default" }) + " h-11 gap-2 rounded-full px-5"}><Plus size={16} /> New project</Link>
-            <LogoutButton />
           </div>
         </div>
         {!process.env.DATABASE_URL && <div role="alert" className="mt-7 rounded-2xl border border-gold/50 bg-[#fff9eb] p-4 text-sm text-[#70521c]">Set <code>DATABASE_URL</code> and run the Prisma migration before adding or editing projects. Published sample case studies remain visible on the public site until the database is connected.</div>}
@@ -54,7 +52,7 @@ export default async function AdminDashboard() {
           <StatCard label="Published" value={publishedCount} />
           <StatCard label="Enquiries received" value={messagesCount} />
         </div>
-        <Card className="mt-8 overflow-hidden rounded-2xl border-ink/8 shadow-sm">
+        <Card id="projects" className="mt-8 overflow-hidden rounded-2xl border-ink/8 shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between border-b border-ink/8 bg-white px-5 py-5 sm:px-7">
             <CardTitle className="display-heading text-lg font-semibold text-ink">Portfolio</CardTitle>
             <span className="text-xs text-slate-500">{projects.length} {projects.length === 1 ? "project" : "projects"}</span>

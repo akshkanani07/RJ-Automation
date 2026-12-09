@@ -13,10 +13,7 @@ async function main() {
         ...projectData,
         projectDate: new Date(project.projectDate),
       },
-      update: {
-        ...projectData,
-        projectDate: new Date(project.projectDate),
-      },
+      update: {},
     });
   }
   console.log(`Seeded ${sampleProjects.length} editable sample projects.`);

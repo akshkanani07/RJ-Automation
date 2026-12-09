@@ -57,3 +57,9 @@ export async function getAdminProjects(): Promise<ProjectRecord[]> {
   });
   return projects.map(toRecord);
 }
+
+export async function getAdminProjectById(id: string): Promise<ProjectRecord | null> {
+  if (!process.env.DATABASE_URL) return null;
+  const project = await prisma.project.findUnique({ where: { id } });
+  return project ? toRecord(project) : null;
+}

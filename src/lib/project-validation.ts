@@ -28,6 +28,7 @@ export const projectInputSchema = z.object({
   demoVideoUrl: z.string().trim().max(500).optional().default(""),
   screenshots: z.array(z.string().trim().max(500)).max(12),
   featured: z.boolean(),
+  isSample: z.boolean().default(false),
   status: z.enum(["draft", "published"]),
   projectDate: z.iso.date(),
 }).superRefine((project, context) => {

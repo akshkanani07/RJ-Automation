@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { buildWhatsAppLink, type WhatsAppInquiry } from "@/lib/whatsapp";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import type { MouseEventHandler } from "react";
 
 type WhatsAppButtonProps = {

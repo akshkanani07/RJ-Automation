@@ -1,5 +1,22 @@
 import type { NextConfig } from "next";
 
+if (process.env.NODE_ENV === "production") {
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  let validSiteUrl = false;
+  if (configuredSiteUrl) {
+    try {
+      const parsed = new URL(configuredSiteUrl);
+      const hostname = parsed.hostname.toLowerCase();
+      validSiteUrl = parsed.protocol === "https:" && hostname !== "localhost" && !hostname.endsWith(".localhost");
+    } catch {
+      validSiteUrl = false;
+    }
+  }
+  if (!validSiteUrl) {
+    throw new Error("Set NEXT_PUBLIC_SITE_URL to the production HTTPS site URL before building or starting the production server.");
+  }
+}
+
 const nextConfig: NextConfig = {
   async headers() {
     const isProduction = process.env.NODE_ENV === "production";

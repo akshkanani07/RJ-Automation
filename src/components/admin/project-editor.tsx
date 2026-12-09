@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MarkdownContent } from "@/components/markdown-content";
 
 const knownTools = ["n8n", "Make", "Zapier", "OpenAI", "Google Sheets", "WhatsApp API", "Shopify", "Next.js", "PostgreSQL", "Prisma", "HubSpot", "Zoho", "Gmail", "Custom APIs"];
 const inputClass = "h-11 rounded-xl border-ink/10 bg-white text-sm";
@@ -34,6 +35,7 @@ function createDraft(project?: ProjectRecord): Draft {
     demoVideoUrl: project?.demoVideoUrl ?? "",
     screenshots: project?.screenshots ?? [],
     featured: project?.featured ?? false,
+    isSample: project?.isSample ?? false,
     status: project?.published ? "published" : "draft",
     projectDate: project?.projectDate.slice(0, 10) ?? new Date().toISOString().slice(0, 10),
   };
@@ -41,21 +43,6 @@ function createDraft(project?: ProjectRecord): Draft {
 
 function toSlug(text: string) {
   return text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-function MarkdownPreview({ value }: { value: string }) {
-  const lines = value.split("\n");
-  return (
-    <div className="min-h-40 rounded-xl border border-ink/8 bg-white p-4 text-sm leading-7 text-slate-600">
-      {value.trim() ? lines.map((line, index) => {
-        if (line.startsWith("### ")) return <h4 key={index} className="mt-2 font-semibold text-ink">{line.slice(4)}</h4>;
-        if (line.startsWith("## ")) return <h3 key={index} className="mt-2 text-base font-semibold text-ink">{line.slice(3)}</h3>;
-        if (line.startsWith("# ")) return <h2 key={index} className="mt-2 text-lg font-bold text-ink">{line.slice(2)}</h2>;
-        if (line.startsWith("- ")) return <p key={index} className="pl-4">• {line.slice(2)}</p>;
-        return <p key={index} className="min-h-6">{line}</p>;
-      }) : <p className="text-slate-400">Nothing to preview yet.</p>}
-    </div>
-  );
 }
 
 function MarkdownField({ label, value, onChange, hint }: { label: string; value: string; onChange: (value: string) => void; hint: string }) {
@@ -71,7 +58,11 @@ function MarkdownField({ label, value, onChange, hint }: { label: string; value:
           <Textarea rows={7} value={value} onChange={(event) => onChange(event.target.value)} placeholder={hint} className="min-h-40 resize-y rounded-xl border-ink/10 bg-white text-sm leading-6" />
           <p className="mt-1 text-[0.68rem] text-slate-400">Markdown headings and simple bullet lists are supported.</p>
         </TabsContent>
-        <TabsContent value="preview" className="mt-2"><MarkdownPreview value={value} /></TabsContent>
+        <TabsContent value="preview" className="mt-2">
+          <div className="min-h-40 rounded-xl border border-ink/8 bg-white p-4">
+            {value.trim() ? <MarkdownContent content={value} /> : <p className="text-sm text-slate-500">Nothing to preview yet.</p>}
+          </div>
+        </TabsContent>
       </Tabs>
     </div>
   );
@@ -261,6 +252,10 @@ export function ProjectEditor({ project }: { project?: ProjectRecord }) {
               <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-[#fff9eb] p-4">
                 <input type="checkbox" checked={values.featured} onChange={(event) => update("featured", event.target.checked)} className="mt-0.5 size-4 accent-[#9b711e]" />
                 <span><span className="block text-sm font-semibold text-ink">Featured project</span><span className="mt-1 block text-xs leading-5 text-slate-600">Show this project in the home-page work section.</span></span>
+              </label>
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink/8 bg-white p-4">
+                <input type="checkbox" checked={!values.isSample} onChange={(event) => update("isSample", !event.target.checked)} className="mt-0.5 size-4 accent-emerald-700" />
+                <span><span className="block text-sm font-semibold text-ink">Real client project</span><span className="mt-1 block text-xs leading-5 text-slate-600">Hide the &quot;Editable sample&quot; badge and allow this case study to be indexed when published.</span></span>
               </label>
               {project?.isSample && <p className="rounded-xl border border-gold/40 bg-[#fff9eb] p-3 text-xs leading-5 text-[#805b1c]">This is starter sample content. Replace it with accurate, client-approved details before keeping it published.</p>}
             </div>
