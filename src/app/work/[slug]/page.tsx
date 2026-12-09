@@ -7,6 +7,7 @@ import { getProjectBySlug } from "@/lib/projects";
 import { Badge } from "@/components/ui/badge";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
+import { canOptimizeImage } from "@/lib/image-optimization";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -55,7 +56,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="section-wrap">
           <div className="-mt-2 overflow-hidden rounded-[1.75rem] border border-white/60 bg-mist shadow-[0_25px_70px_rgba(11,16,32,0.12)]">
             <div className="relative aspect-[16/8] min-h-[260px] w-full">
-              <Image src={project.coverImage || "/work-placeholder.svg"} alt="" fill sizes="100vw" className="object-cover" unoptimized priority />
+              <Image src={project.coverImage || "/work-placeholder.svg"} alt="" fill sizes="100vw" className="object-cover" unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")} priority />
             </div>
           </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-16">
@@ -76,7 +77,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     {project.screenshots.map((screenshot, index) => (
                       <div key={`${screenshot}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/8 bg-white">
-                        <Image src={screenshot} alt={`${project.title} screenshot ${index + 1}`} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" unoptimized />
+                        <Image src={screenshot} alt={`${project.title} screenshot ${index + 1}`} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" unoptimized={!canOptimizeImage(screenshot)} />
                       </div>
                     ))}
                   </div>

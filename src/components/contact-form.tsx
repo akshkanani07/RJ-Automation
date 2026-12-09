@@ -36,12 +36,12 @@ function persistInquiry(values: ContactFormData) {
     keepalive: true,
   })
     .then(async (response) => {
-      if (response.ok) return;
-      const result = await response.json() as { error?: string };
-      throw new Error(result.error || `Inquiry storage failed (${response.status}).`);
+      const result = await response.json() as { error?: string; warning?: string };
+      if (!response.ok) throw new Error(result.error || `Inquiry persistence failed (${response.status}).`);
+      if (result.warning) throw new Error(result.warning);
     })
     .catch((error: unknown) => {
-      console.error("Could not store the WhatsApp inquiry.", error);
+      console.error("Inquiry persistence or owner notification did not fully complete.", error);
     });
 }
 

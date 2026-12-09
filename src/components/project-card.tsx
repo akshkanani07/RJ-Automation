@@ -5,6 +5,7 @@ import type { ProjectRecord } from "@/lib/sample-projects";
 import { site } from "@/lib/site";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { Badge } from "@/components/ui/badge";
+import { canOptimizeImage } from "@/lib/image-optimization";
 
 export function ProjectCard({ project }: { project: ProjectRecord }) {
   const projectUrl = new URL(`/work/${encodeURIComponent(project.slug)}`, site.url).toString();
@@ -18,7 +19,7 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          unoptimized
+          unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")}
         />
         <span className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
         <span className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-white/80 px-3 py-1 text-[0.66rem] font-medium text-ink backdrop-blur">

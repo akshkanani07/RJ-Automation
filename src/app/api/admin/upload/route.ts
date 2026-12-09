@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { requestAddress, isRateLimited } from "@/lib/rate-limit";
-import { saveUploadedImage } from "@/lib/storage";
+import { ImageUploadError, saveUploadedImage } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -16,7 +16,12 @@ export async function POST(request: Request) {
   if (length > 5 * 1024 * 1024 + 128 * 1024) {
     return NextResponse.json({ error: "Choose an image smaller than 5 MB." }, { status: 413 });
   }
-  const formData = await request.formData();
+  let formData: FormData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return NextResponse.json({ error: "Choose a valid image file to upload." }, { status: 400 });
+  }
   const file = formData.get("file");
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "Choose an image to upload." }, { status: 400 });
@@ -25,8 +30,10 @@ export async function POST(request: Request) {
     const url = await saveUploadedImage(file);
     return NextResponse.json({ success: true, url });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "The image could not be uploaded.";
-    const status = message.startsWith("Local image uploads are disabled") ? 501 : 400;
-    return NextResponse.json({ error: message }, { status });
+    if (error instanceof ImageUploadError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    console.error("Unexpected image upload failure.", error);
+    return NextResponse.json({ error: "The image could not be uploaded." }, { status: 500 });
   }
 }

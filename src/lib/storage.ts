@@ -1,6 +1,14 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
+import { put } from "@vercel/blob";
+
+export class ImageUploadError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+    this.name = "ImageUploadError";
+  }
+}
 
 const imageTypes = new Map([
   ["image/jpeg", { extension: "jpg", signature: (data: Buffer) => data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff }],
@@ -10,21 +18,55 @@ const imageTypes = new Map([
 ]);
 
 export async function saveUploadedImage(file: File): Promise<string> {
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("Local image uploads are disabled in production. Configure a persistent Cloudinary-compatible storage adapter.");
-  }
   if (file.size < 1 || file.size > 5 * 1024 * 1024) {
-    throw new Error("Choose an image smaller than 5 MB.");
+    throw new ImageUploadError("Choose an image smaller than 5 MB.", 413);
   }
   const type = imageTypes.get(file.type);
-  if (!type) throw new Error("Use a JPEG, PNG, WebP, or GIF image.");
+  if (!type) throw new ImageUploadError("Use a JPEG, PNG, WebP, or GIF image.", 400);
 
   const bytes = Buffer.from(await file.arrayBuffer());
-  if (!type.signature(bytes)) throw new Error("The file contents do not match a supported image format.");
+  if (!type.signature(bytes)) {
+    throw new ImageUploadError("The file contents do not match a supported image format.", 400);
+  }
 
   const filename = `${randomUUID()}.${type.extension}`;
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  const hasBlobAuthentication = Boolean(
+    blobToken || (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN),
+  );
+
+  if (hasBlobAuthentication) {
+    try {
+      const blob = await put(`projects/${filename}`, file, {
+        access: "public",
+        addRandomSuffix: true,
+        cacheControlMaxAge: 60 * 60 * 24 * 365,
+        ...(blobToken ? { token: blobToken } : {}),
+      });
+      return blob.url;
+    } catch (error: unknown) {
+      console.error("Vercel Blob image upload failed.", error);
+      throw new ImageUploadError(
+        "Vercel Blob could not store the image. Check the Blob store configuration and try again.",
+        502,
+      );
+    }
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    throw new ImageUploadError(
+      "Configure Vercel Blob before uploading images in production.",
+      503,
+    );
+  }
+
   const directory = join(process.cwd(), "public", "uploads");
   await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, filename), bytes, { flag: "wx" });
+  try {
+    await writeFile(join(directory, filename), bytes, { flag: "wx" });
+  } catch (error: unknown) {
+    console.error("Local image upload failed.", error);
+    throw new ImageUploadError("The local image could not be saved.", 500);
+  }
   return `/uploads/${filename}`;
 }
