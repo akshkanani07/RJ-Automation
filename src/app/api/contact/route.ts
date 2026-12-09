@@ -3,21 +3,22 @@ import { contactSchema } from "@/lib/contact-schema";
 import { prisma } from "@/lib/prisma";
 import { isRateLimited, requestAddress } from "@/lib/rate-limit";
 import { sendInquiryNotification } from "@/lib/inquiry-notification";
+import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "This inquiry request could not be verified." }, { status: 403 });
+  }
   const address = requestAddress(request);
   if (isRateLimited(`contact:${address}`, 5, 10 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many messages in a short time. Please try again in a few minutes." }, { status: 429 });
   }
 
-  let payload: unknown;
-  try {
-    payload = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Please submit a valid contact form." }, { status: 400 });
+  const body = await readJsonBody(request, 16 * 1024);
+  if (!body.ok) {
+    return NextResponse.json({ error: body.error }, { status: body.status });
   }
-
-  const parsed = contactSchema.safeParse(payload);
+  const parsed = contactSchema.safeParse(body.value);
   if (!parsed.success) {
     return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
   }

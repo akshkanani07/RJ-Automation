@@ -28,7 +28,7 @@ export default async function AdminDashboard() {
       take: 50,
     })
     : [];
-  const messagesCount = contactMessages.length;
+  const messagesCount = process.env.DATABASE_URL ? await prisma.contactMessage.count() : 0;
   const messages: ContactInboxMessage[] = contactMessages.map((message) => ({
     ...message,
     createdAt: message.createdAt.toISOString(),

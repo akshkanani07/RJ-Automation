@@ -6,12 +6,14 @@ export function isRateLimited(key: string, limit: number, windowMs: number): boo
   const now = Date.now();
   const current = buckets.get(key);
   if (!current || current.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
-    if (buckets.size > 2000) {
+    if (buckets.size >= 5000) {
       for (const [bucketKey, bucket] of buckets) {
         if (bucket.resetAt <= now) buckets.delete(bucketKey);
       }
     }
+    if (buckets.size >= 5000) return true;
+
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
     return false;
   }
   current.count += 1;
@@ -19,6 +21,10 @@ export function isRateLimited(key: string, limit: number, windowMs: number): boo
 }
 
 export function requestAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
+  const realAddress = request.headers.get("x-real-ip")?.trim();
+  if (realAddress) return realAddress;
+
+  const forwardedAddresses = request.headers.get("x-forwarded-for")?.split(",");
+  const nearestForwardedAddress = forwardedAddresses?.at(-1)?.trim();
+  return nearestForwardedAddress || "unknown";
 }

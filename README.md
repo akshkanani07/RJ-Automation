@@ -98,7 +98,7 @@ To change the owner's WhatsApp destination, update `NEXT_PUBLIC_WHATSAPP_NUMBER`
 
 The icon appears on project and service cards, the floating action area, case studies, and the footer. The header uses only the booking action, and the floating icon is hidden on `/contact`.
 
-The contact and admin login rate limits are intentionally lightweight in-memory limits, suitable for a solo site with modest traffic. For multi-instance/high-volume production, replace the limiter with a shared store (for example, PostgreSQL advisory/rate-limit storage or Redis).
+Contact and admin login rate limits are intentionally lightweight in-memory limits, suitable for a solo site with modest traffic. The limiter bounds its key cache and uses the platform client IP header where available. For multi-instance/high-volume production, replace it with a shared store (for example, PostgreSQL-backed rate limiting or Redis). State-changing browser endpoints require a same-origin request and JSON payloads are size-limited before parsing.
 
 ## Owner project management
 

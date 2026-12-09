@@ -3,6 +3,7 @@ import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { projectInputSchema } from "@/lib/project-validation";
 import { revalidateProjectPages } from "@/lib/revalidate-projects";
+import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 import { z } from "zod";
 
 function unauthorized() {
@@ -10,9 +11,11 @@ function unauthorized() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   if (!await getAdminSession()) return unauthorized();
-  const payload = await request.json().catch(() => null);
-  const parsed = projectInputSchema.safeParse(payload);
+  const body = await readJsonBody(request, 128 * 1024);
+  if (!body.ok) return NextResponse.json({ error: body.error }, { status: body.status });
+  const parsed = projectInputSchema.safeParse(body.value);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Check project fields and try again." }, { status: 400 });
   }
@@ -43,9 +46,11 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   if (!await getAdminSession()) return unauthorized();
-  const payload = await request.json().catch(() => null);
-  const parsed = projectInputSchema.safeParse(payload);
+  const body = await readJsonBody(request, 128 * 1024);
+  if (!body.ok) return NextResponse.json({ error: body.error }, { status: body.status });
+  const parsed = projectInputSchema.safeParse(body.value);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Check project fields and try again." }, { status: 400 });
   }
@@ -87,9 +92,11 @@ const mutationSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function PATCH(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   if (!await getAdminSession()) return unauthorized();
-  const payload = await request.json().catch(() => null);
-  const parsed = mutationSchema.safeParse(payload);
+  const body = await readJsonBody(request, 8 * 1024);
+  if (!body.ok) return NextResponse.json({ error: body.error }, { status: body.status });
+  const parsed = mutationSchema.safeParse(body.value);
   if (!parsed.success) return NextResponse.json({ error: "Invalid project action." }, { status: 400 });
 
   const existing = await prisma.project.findUnique({

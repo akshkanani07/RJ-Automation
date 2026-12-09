@@ -2,10 +2,14 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { requestAddress, isRateLimited } from "@/lib/rate-limit";
 import { ImageUploadError, saveUploadedImage } from "@/lib/storage";
+import { isSameOriginRequest } from "@/lib/request-security";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "This upload request could not be verified." }, { status: 403 });
+  }
   if (!await getAdminSession()) {
     return NextResponse.json({ error: "Owner authentication is required." }, { status: 401 });
   }
