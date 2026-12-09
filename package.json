@@ -8,13 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "quality": "npm run typecheck && npm run lint && npm test",
+    "smoke": "tsx scripts/smoke-test.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "hash-password": "tsx scripts/hash-password.ts",
     "totp-setup": "tsx scripts/totp-setup.ts",
     "reset-password": "tsx scripts/reset-password.ts",
-    "test": "tsx --test tests/whatsapp.test.ts tests/auth.test.ts tests/admin-content.test.ts tests/automation-roi.test.ts"
+    "test": "tsx --test tests/whatsapp.test.ts tests/auth.test.ts tests/admin-content.test.ts tests/automation-roi.test.ts tests/health.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

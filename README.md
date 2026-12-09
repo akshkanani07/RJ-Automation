@@ -44,6 +44,12 @@ npm run db:seed
 npm run dev
 ```
 
+## Quality and smoke checks
+
+Run the local static checks and tests with `npm run quality`. After a production build and server start, `npm run smoke` checks the public routes, sitemap, robots file, and liveness endpoint. Set `SMOKE_BASE_URL` when the server is not at `http://127.0.0.1:3000`.
+
+`GET /api/health` is a no-store liveness check only; it confirms the Next.js server can answer requests and does not probe PostgreSQL or third-party integrations. GitHub Actions runs the quality checks, production build, and route smoke test on pushes and pull requests.
+
 Open [http://localhost:3000](http://localhost:3000). Public pages show four clearly marked editable sample case studies if no database URL is configured. Contact form details are stored in PostgreSQL and the completed message opens in WhatsApp for the visitor to send.
 
 For later schema changes, edit `prisma/schema.prisma`, then run:
@@ -172,6 +178,11 @@ prisma/
   seed.ts              Editable example projects
 scripts/
   hash-password.ts     Interactive bcrypt password-hash utility
+  smoke-test.ts        Production route smoke test
+tests/
+  *.test.ts            Node.js regression tests
+.github/workflows/
+  ci.yml               Quality, build, and smoke-test workflow
 ```
 
 Tailwind CSS v4 theme and shadcn color tokens are defined together in `src/app/globals.css` using CSS variables and `@theme inline`.
