@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { getSentryClient } from "@/lib/sentry-client";
 import "./globals.css";
 
@@ -38,6 +39,7 @@ export default function GlobalError({
             >
               Return home
             </Link>
+            <WhatsAppButton appearance="pill" />
           </div>
         </main>
       </body>

@@ -15,10 +15,12 @@ type WhatsAppButtonProps = {
   href?: string;
   message?: WhatsAppInquiry;
   size?: "sm" | "md" | "lg";
+  appearance?: "icon" | "pill";
   className?: string;
   label?: string;
   type?: "button" | "submit";
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  ping?: boolean;
 };
 
 const sizes = {
@@ -31,10 +33,12 @@ export function WhatsAppButton({
   href,
   message,
   size = "md",
+  appearance = "icon",
   className,
-  label = "Inquire on WhatsApp",
+  label = appearance === "pill" ? "Chat on WhatsApp" : "Inquire on WhatsApp",
   type = "button",
   onClick,
+  ping = false,
 }: WhatsAppButtonProps) {
   const link = href ?? buildWhatsAppLink(message ?? { type: "general" });
   const usesNativeButton = type === "submit" || onClick !== undefined;
@@ -45,28 +49,33 @@ export function WhatsAppButton({
     onClick?.(event);
   }
 
+  const button = (
+    <Button
+      type={type}
+      variant="default"
+      size={appearance === "pill" ? "default" : "icon"}
+      aria-label={label}
+      className={cn(
+        "relative isolate overflow-visible rounded-full bg-gradient-to-br from-whatsapp to-whatsapp-deep text-white shadow-lg shadow-whatsapp/30 transition duration-200 hover:-translate-y-0.5 hover:from-whatsapp hover:to-whatsapp-pressed hover:shadow-xl hover:shadow-whatsapp/45 focus-visible:ring-whatsapp/50",
+        appearance === "pill" && "min-h-12 gap-2.5 px-5 text-sm font-semibold [&_svg]:size-5",
+        appearance === "icon" && sizes[size],
+        ping && "after:absolute after:inset-0 after:rounded-full after:border after:border-whatsapp/70 after:animate-ping after:content-['']",
+        className,
+      )}
+      nativeButton={usesNativeButton}
+      render={usesNativeButton ? undefined : <a href={link} target="_blank" rel="noopener noreferrer" />}
+      onClick={handleClick}
+    >
+      <WhatsAppLogo />
+      {appearance === "pill" && <span>Chat on WhatsApp</span>}
+    </Button>
+  );
+
+  if (appearance === "pill") return button;
+
   return (
     <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            type={type}
-            variant="default"
-            size="icon"
-            aria-label={label}
-            className={cn(
-              "relative isolate overflow-visible rounded-full bg-gradient-to-br from-whatsapp to-whatsapp-deep text-white shadow-lg shadow-whatsapp/30 transition duration-200 hover:-translate-y-0.5 hover:from-whatsapp hover:to-whatsapp-pressed hover:shadow-xl hover:shadow-whatsapp/45 focus-visible:ring-whatsapp/50 after:absolute after:inset-0 after:rounded-full after:border after:border-whatsapp/70 after:animate-[ping_2.8s_ease-out_infinite] after:content-['']",
-              sizes[size],
-              className,
-            )}
-            nativeButton={usesNativeButton}
-            render={usesNativeButton ? undefined : <a href={link} target="_blank" rel="noopener noreferrer" />}
-            onClick={handleClick}
-          />
-        }
-      >
-        <WhatsAppLogo />
-      </TooltipTrigger>
+      <TooltipTrigger render={button} />
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   );

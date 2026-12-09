@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">{project.description}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3 text-xs text-white/55">
               <span className="inline-flex items-center gap-2"><Clock3 size={14} /> {date}</span>
-              {project.isSample && <Badge className="rounded-full border-gold/40 bg-gold/10 text-gold hover:bg-gold/10">Editable sample</Badge>}
+              {project.isSample && <Badge className="min-h-7 rounded-full border-gold/40 bg-gold/10 px-3 text-xs text-gold hover:bg-gold/10">Sample</Badge>}
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="section-wrap">
           <div className="-mt-2 overflow-hidden rounded-[1.75rem] border border-white/60 bg-mist shadow-[0_25px_70px_rgba(11,16,32,0.12)]">
             <div className="relative aspect-[16/8] min-h-[260px] w-full">
-              <Image src={project.coverImage || "/work-placeholder.svg"} alt="" fill sizes="100vw" className="object-cover" unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")} preload />
+              <Image src={project.coverImage || "/work-placeholder.svg"} alt={project.title} fill sizes="100vw" className="object-cover" unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")} preload />
             </div>
           </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-16">
@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="eyebrow text-emerald-800">HAVE A SIMILAR CHALLENGE?</p>
             <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <h2 className="display-heading max-w-2xl text-3xl font-semibold text-ink">Let’s make your version work for your team.</h2>
-              <WhatsAppButton size="lg" message={inquiry} />
+              <WhatsAppButton appearance="pill" size="lg" message={inquiry} />
             </div>
           </div>
         </div>

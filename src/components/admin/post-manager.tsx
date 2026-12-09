@@ -129,7 +129,7 @@ export function PostManager({ posts }: { posts: AdminPost[] }) {
             <p className="eyebrow text-emerald-800">{editingId ? "EDIT INSIGHT" : "NEW INSIGHT"}</p>
             <h2 className="display-heading mt-2 text-xl font-semibold text-ink">{editingId ? "Edit article" : "Write an article"}</h2>
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={() => setPreview((current) => !current)} className="gap-2">
+          <Button type="button" variant="outline" onClick={() => setPreview((current) => !current)} className="min-h-11 gap-2 px-4">
             {preview ? <FileText size={14} /> : <Eye size={14} />}
             {preview ? "Edit Markdown" : "Preview"}
           </Button>
@@ -212,9 +212,9 @@ export function PostManager({ posts }: { posts: AdminPost[] }) {
             </div>
             <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-600">{post.excerpt}</p>
             <div className="mt-4 flex flex-wrap gap-2 border-t border-ink/8 pt-4">
-              <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => startEdit(post)}><Pencil size={14} /> Edit</Button>
-              {post.published && <Link href={`/insights/${encodeURIComponent(post.slug)}`} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-lg border border-ink/10 px-2.5 text-xs font-medium text-ink hover:bg-mist">View public page</Link>}
-              <Button type="button" variant="destructive" size="sm" disabled={busy} onClick={() => void remove(post)}><Trash2 size={14} /> Delete</Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => startEdit(post)} className="min-h-11 px-4"><Pencil size={14} /> Edit</Button>
+              {post.published && <Link href={`/insights/${encodeURIComponent(post.slug)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-ink/10 px-3 text-sm font-medium text-ink hover:bg-mist">View public page</Link>}
+              <Button type="button" variant="destructive" disabled={busy} onClick={() => void remove(post)} className="min-h-11 px-4"><Trash2 size={14} /> Delete</Button>
             </div>
           </article>
         )) : (

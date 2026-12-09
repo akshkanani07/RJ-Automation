@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Clock3 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { ServiceIcon } from "@/components/service-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceList, site } from "@/lib/site";
@@ -66,11 +67,12 @@ export default async function ServiceDetailPage({ params }: RouteParams) {
           <Link href="/services" className="inline-flex min-h-11 items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
             <ArrowLeft size={15} /> All services
           </Link>
+          <div className="mt-6"><ServiceIcon icon={service.icon} /></div>
           <p className="eyebrow mt-7 text-gold">SERVICES / PRACTICAL BY DESIGN</p>
           <h1 className="display-heading mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">{service.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/65">{service.detail}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <WhatsAppButton size="lg" label={`Inquire about ${service.title}`} message={{ type: "service", serviceName: service.title }} />
+            <WhatsAppButton appearance="pill" size="lg" message={{ type: "service", serviceName: service.title }} />
             <span className="inline-flex items-center gap-2 text-sm text-white/50"><Clock3 size={15} /> Scope and timing shaped around your process</span>
           </div>
         </div>
@@ -122,15 +124,15 @@ export default async function ServiceDetailPage({ params }: RouteParams) {
             <h2 className="display-heading mt-3 text-3xl font-semibold text-white sm:text-4xl">Let’s see if this is the right-sized fix.</h2>
             <p className="mt-3 text-sm leading-6 text-white/60">Share what is repetitive today and what a better outcome would look like. You’ll talk directly with the person building it.</p>
           </div>
-          <div className="flex items-center gap-4">
-            <WhatsAppButton size="lg" label={`Inquire about ${service.title}`} message={{ type: "service", serviceName: service.title }} />
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <WhatsAppButton appearance="pill" size="lg" message={{ type: "service", serviceName: service.title }} />
             {site.calUrl ? (
-              <TrackedLink href={site.calUrl} external source="service_detail" className={buttonVariants({ variant: "outline", size: "lg" }) + " h-12 gap-2 rounded-full border-white/25 bg-white/5 px-5 text-white hover:bg-white/10 hover:text-white"}>
+              <TrackedLink href={site.calUrl} external source="service_detail" className={buttonVariants({ variant: "outline", size: "lg" }) + " h-12 shrink-0 gap-2 whitespace-nowrap rounded-full border-white/25 bg-white/5 px-5 text-white hover:bg-white/10 hover:text-white"}>
                 Book a call <ArrowRight size={15} />
               </TrackedLink>
             ) : (
-              <TrackedLink href="/contact" source="service_detail" className={buttonVariants({ variant: "outline", size: "lg" }) + " h-12 gap-2 rounded-full border-white/25 bg-white/5 px-5 text-white hover:bg-white/10 hover:text-white"}>
-                Book a call <ArrowRight size={15} />
+              <TrackedLink href="/contact" source="service_detail" className={buttonVariants({ variant: "outline", size: "lg" }) + " h-12 shrink-0 gap-2 whitespace-nowrap rounded-full border-white/25 bg-white/5 px-5 text-white hover:bg-white/10 hover:text-white"}>
+                Start a conversation <ArrowRight size={15} />
               </TrackedLink>
             )}
           </div>

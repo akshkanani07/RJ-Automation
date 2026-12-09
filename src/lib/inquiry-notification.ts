@@ -1,5 +1,6 @@
 import "server-only";
 import type { ContactFormData } from "@/lib/contact-schema";
+import { site } from "@/lib/site";
 
 export type InquiryNotificationResult =
   | { status: "sent" }
@@ -11,13 +12,13 @@ export async function sendInquiryNotification(
 ): Promise<InquiryNotificationResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
   const from = process.env.RESEND_FROM_EMAIL?.trim() ?? "";
-  const to = process.env.CONTACT_NOTIFICATION_EMAIL?.trim() ?? "";
+  const to = process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || site.email;
 
-  if (!apiKey && !from && !to) return { status: "skipped" };
+  if (!apiKey && !from) return { status: "skipped" };
   if (!apiKey || !from || !to) {
     return {
       status: "failed",
-      error: "Set RESEND_API_KEY, RESEND_FROM_EMAIL, and CONTACT_NOTIFICATION_EMAIL together.",
+      error: "Set RESEND_API_KEY and RESEND_FROM_EMAIL together.",
     };
   }
 

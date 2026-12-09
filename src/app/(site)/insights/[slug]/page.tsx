@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import { notFound } from "next/navigation";
 import { MarkdownContent } from "@/components/markdown-content";
-import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getPublishedInsightBySlug } from "@/lib/insights";
 import { site } from "@/lib/site";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 type RouteParams = { params: Promise<{ slug: string }> };
 
@@ -57,7 +57,7 @@ export default async function InsightDetailPage({ params }: RouteParams) {
               <p className="eyebrow text-emerald-800">HAVE A PROCESS IN MIND?</p>
               <p className="display-heading mt-2 text-xl font-semibold text-ink">Let’s make the next step practical.</p>
             </div>
-            <Link href="/contact" className={buttonVariants({ size: "lg" }) + " h-11 shrink-0 rounded-full px-5"}>Talk through your workflow</Link>
+            <WhatsAppButton appearance="pill" size="lg" className="shrink-0" />
           </div>
         </div>
       </section>

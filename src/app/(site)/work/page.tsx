@@ -16,7 +16,7 @@ export default async function WorkPage() {
     <>
       <section className="bg-mist pb-12 pt-16 sm:pb-16 sm:pt-20">
         <div className="section-wrap">
-          <SectionHeading headingLevel="h1" eyebrow="OUR WORK / RECENT BUILDS" title="Real builds, real businesses." description="Explore the operational problems, thoughtful integrations, and small internal tools I work on. Starter examples are clearly marked until replaced with approved client stories." />
+          <SectionHeading headingLevel="h1" eyebrow="OUR WORK / EXAMPLE PROJECTS" title="Examples of the problems I solve." description="Explore illustrative projects that show the operational problems, thoughtful integrations, and small internal tools I work on. These are samples, not client results." />
           <WorkFilters projects={projects} />
         </div>
       </section>

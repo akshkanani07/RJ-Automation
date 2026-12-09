@@ -46,17 +46,18 @@ function toSlug(text: string) {
 }
 
 function MarkdownField({ label, value, onChange, hint }: { label: string; value: string; onChange: (value: string) => void; hint: string }) {
+  const inputId = `project-${label.toLowerCase().replace(/\s+/g, "-")}`;
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-ink">{label}</label>
+      <label htmlFor={inputId} className="block text-sm font-semibold text-ink">{label}</label>
       <Tabs defaultValue="write">
-        <TabsList className="h-9 rounded-lg bg-mist p-1">
-          <TabsTrigger value="write" className="rounded-md px-3 text-xs">Write</TabsTrigger>
-          <TabsTrigger value="preview" className="rounded-md px-3 text-xs">Preview</TabsTrigger>
+        <TabsList className="h-12 rounded-lg bg-mist p-1">
+          <TabsTrigger value="write" className="min-h-11 rounded-md px-3 text-xs">Write</TabsTrigger>
+          <TabsTrigger value="preview" className="min-h-11 rounded-md px-3 text-xs">Preview</TabsTrigger>
         </TabsList>
         <TabsContent value="write" className="mt-2">
-          <Textarea rows={7} value={value} onChange={(event) => onChange(event.target.value)} placeholder={hint} className="min-h-40 resize-y rounded-xl border-ink/10 bg-white text-sm leading-6" />
-          <p className="mt-1 text-[0.68rem] text-slate-400">Markdown headings and simple bullet lists are supported.</p>
+          <Textarea id={inputId} rows={7} value={value} onChange={(event) => onChange(event.target.value)} placeholder={hint} className="min-h-40 resize-y rounded-xl border-ink/10 bg-white text-sm leading-6" />
+          <p className="mt-1 text-xs text-slate-600">Markdown headings and simple bullet lists are supported.</p>
         </TabsContent>
         <TabsContent value="preview" className="mt-2">
           <div className="min-h-40 rounded-xl border border-ink/8 bg-white p-4">

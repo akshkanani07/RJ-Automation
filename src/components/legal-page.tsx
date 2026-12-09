@@ -10,7 +10,7 @@ export function LegalPage({ title, eyebrow, intro, sections }: { title: string; 
           <p className="eyebrow text-gold">{eyebrow}</p>
           <h1 className="display-heading mt-5 text-4xl font-semibold text-white sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-white/65">{intro}</p>
-          <p className="eyebrow mt-6 text-[0.6rem] text-white/45">LAST UPDATED: DECEMBER 9, 2026</p>
+          <p className="eyebrow mt-6 text-xs text-white/65">LAST UPDATED: DECEMBER 9, 2026</p>
         </div>
       </section>
       <div className="section-wrap grid min-w-0 gap-10 py-12 sm:py-16 lg:grid-cols-[230px_1fr] lg:gap-16">

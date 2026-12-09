@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="mt-5 text-base leading-7 text-white/65">The page may have moved, or the link may be out of date. Let’s get you back to something useful.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6"}><ArrowLeft size={16} /> Back home</Link>
-          <WhatsAppButton size="lg" />
+          <WhatsAppButton appearance="pill" size="lg" />
         </div>
       </div>
     </section>

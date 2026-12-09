@@ -89,7 +89,7 @@ npx prisma studio
 | `UPSTASH_REDIS_REST_URL` | Optional | Upstash Redis REST endpoint for shared rate limits |
 | `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash Redis REST token paired with the endpoint |
 | `NEXT_PUBLIC_SITE_URL` | Required in production | Canonical website URL, including protocol; production builds require a valid HTTPS URL |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Optional public contact email address |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Public contact email; defaults to `rabadiyajeet70741@gmail.com` |
 | `NEXT_PUBLIC_PHONE` | Optional | Public phone number |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Required for inquiries | WhatsApp number in international digits, without `+` (for example, `916351770741`) |
 | `NEXT_PUBLIC_LOCATION` | Optional | Public location / service area |
@@ -105,7 +105,7 @@ npx prisma studio
 | `BLOB_READ_WRITE_TOKEN` | Optional | Vercel Blob write token for hosted project-image uploads; Vercel OIDC is used when the project is connected to a Blob store |
 | `RESEND_API_KEY` | Optional | Resend API key for owner inquiry notifications |
 | `RESEND_FROM_EMAIL` | Optional | Sender address on a verified Resend domain |
-| `CONTACT_NOTIFICATION_EMAIL` | Optional | Owner email address that receives contact notifications |
+| `CONTACT_NOTIFICATION_EMAIL` | Optional | Owner email for Resend notifications; defaults to the public contact email |
 
 The contact form opens a pre-filled WhatsApp message; the visitor reviews it and presses send in WhatsApp. Inquiry details are stored in PostgreSQL when `DATABASE_URL` is available. If all three Resend variables are configured, an email notification is also sent to the owner. WhatsApp opening never waits on or depends on database/email availability. The owner can manage inquiries at `/admin/inquiries`: search and filter them, set `NEW`, `CONTACTED`, or `CLOSED`, add private notes, and export matching records as CSV.
 
@@ -147,7 +147,7 @@ Contact, login, password-change, upload, and inquiry-delete rate limits use Upst
 
 Uploads are validated (JPEG, PNG, WebP, or GIF; maximum 5 MB; file signature checked). In local development, uploads use `public/uploads` when Blob is not configured. For production, connect a Vercel Blob store and set `BLOB_READ_WRITE_TOKEN` (or use Vercel OIDC with `BLOB_STORE_ID`); the upload handler then stores images in Blob. If no persistent storage is configured, production uploads fail explicitly instead of writing to ephemeral local disk. Existing HTTPS image URLs remain supported; Vercel Blob and local images are optimized by `next/image`.
 
-To enable owner email notifications, verify a sender domain in Resend and set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `CONTACT_NOTIFICATION_EMAIL`. Leave all three unset to disable email. A missing or failed notification is reported in server logs and never blocks the visitor's WhatsApp flow.
+To enable owner email notifications, verify a sender domain in Resend and set `RESEND_API_KEY` and `RESEND_FROM_EMAIL`. Notifications go to `rabadiyajeet70741@gmail.com` by default; `CONTACT_NOTIFICATION_EMAIL` can explicitly override the recipient. Leave the Resend API key and sender unset to disable email. A missing or failed notification is reported in server logs and never blocks the visitor's WhatsApp flow.
 
 ## Deploying to Vercel
 

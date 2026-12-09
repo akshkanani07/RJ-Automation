@@ -1,23 +1,26 @@
+export const DEFAULT_CONTACT_EMAIL = "rabadiyajeet70741@gmail.com";
+
 export const site = {
   name: "RJ Automation",
   shortName: "RJ",
+  founderName: "Mr. Jeet Rabadiya",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Practical AI and workflow automation for growing businesses. Thoughtful systems, built and supported by one hands-on automation partner.",
   aboutCopy:
-    "I help growing businesses connect their tools, put AI to practical work, and make repetitive operations feel lighter—with systems your team can understand and own.",
+    "I care about making automation clear and dependable: useful for the people doing the work, honest about its limits, and documented well enough to hand over.",
   areaServed: "India",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL,
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+91 6351770741",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "916351770741",
   location: process.env.NEXT_PUBLIC_LOCATION ?? "Based in India · working remotely",
   workingHours: process.env.NEXT_PUBLIC_WORKING_HOURS ?? "Monday–Friday · 10:00–18:00 IST",
-  calUrl: process.env.NEXT_PUBLIC_CAL_URL ?? "",
+  calUrl: process.env.NEXT_PUBLIC_CAL_URL?.trim() ?? "",
   socialLinks: [
-    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "", short: "in" },
-    { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL ?? "", short: "gh" },
-    { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "", short: "ig" },
-    { label: "X", href: process.env.NEXT_PUBLIC_X_URL ?? "", short: "x" },
+    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "" },
+    { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL ?? "" },
+    { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "" },
+    { label: "X", href: process.env.NEXT_PUBLIC_X_URL ?? "" },
   ],
   tools: ["n8n", "Make", "Zapier", "OpenAI", "Google Sheets", "WhatsApp API", "Shopify"],
   stats: [

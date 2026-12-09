@@ -42,16 +42,16 @@ export function ProjectRowActions({ id, slug, published, featured, title }: { id
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-1">
-      <Button type="button" variant="ghost" size="icon-sm" aria-label={published ? "Unpublish project" : "Publish project"} title={published ? "Unpublish" : "Publish"} disabled={busy} onClick={() => update("published", !published)}>
+      <Button type="button" variant="ghost" size="icon" className="size-11 rounded-xl" aria-label={published ? "Unpublish project" : "Publish project"} title={published ? "Unpublish" : "Publish"} disabled={busy} onClick={() => update("published", !published)}>
         {published ? <Eye size={15} /> : <EyeOff size={15} />}
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" aria-label={featured ? "Remove featured status" : "Feature project"} title={featured ? "Unfeature" : "Feature"} disabled={busy} onClick={() => update("featured", !featured)}>
+      <Button type="button" variant="ghost" size="icon" className="size-11 rounded-xl" aria-label={featured ? "Remove featured status" : "Feature project"} title={featured ? "Unfeature" : "Feature"} disabled={busy} onClick={() => update("featured", !featured)}>
         <Star size={15} className={featured ? "fill-gold text-[#9b711e]" : ""} />
       </Button>
-      <Button render={<Link href={`/admin/projects/${id}/edit`} />} variant="ghost" size="icon-sm" aria-label={`Edit ${title}`} title="Edit"><Edit3 size={15} /></Button>
-      {published && <Link href={`/work/${slug}`} target="_blank" aria-label={`Preview ${title}`} className="grid size-7 place-items-center rounded-lg text-slate-600 hover:bg-mist"><Eye size={15} /></Link>}
+      <Button render={<Link href={`/admin/projects/${id}/edit`} />} variant="ghost" size="icon" className="size-11 rounded-xl" aria-label={`Edit ${title}`} title="Edit"><Edit3 size={15} /></Button>
+      {published && <Link href={`/work/${slug}`} target="_blank" aria-label={`Preview ${title}`} className="grid size-11 place-items-center rounded-xl text-slate-600 hover:bg-mist"><Eye size={15} /></Link>}
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${title}`} title="Delete" onClick={() => setConfirmOpen(true)}><Trash2 size={15} className="text-red-700" /></Button>
+        <Button type="button" variant="ghost" size="icon" className="size-11 rounded-xl" aria-label={`Delete ${title}`} title="Delete" onClick={() => setConfirmOpen(true)}><Trash2 size={15} className="text-red-700" /></Button>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Delete this project?</DialogTitle>

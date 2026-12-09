@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { site, navigation } from "@/lib/site";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { trackCallIntent } from "@/lib/conversion-events";
+import { BrandMark } from "@/components/brand-mark";
 import {
   Sheet,
   SheetContent,
@@ -16,29 +17,47 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-function BrandMark() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5">
-      <svg aria-hidden="true" viewBox="0 0 42 42" className="size-11">
-        <rect x="1" y="1" width="40" height="40" rx="13" fill="#10b981" />
-        <path d="M12 29V13h8.2c4.2 0 6.7 2.2 6.7 5.7 0 2.7-1.4 4.5-3.8 5.3L29 29h-5.2l-5-7.5h-2.3V29H12Zm4.5-11h3.4c1.7 0 2.5-.7 2.5-2s-.8-2-2.5-2h-3.4v4Z" fill="#0b1020" />
-        <circle cx="31.5" cy="12.5" r="3" fill="#e7b65c" />
-      </svg>
-      <span className="leading-tight">
-        <span className="block font-[family-name:var(--font-jakarta)] text-[0.94rem] font-bold tracking-tight text-ink">RJ Automation</span>
-        <span className="block text-[0.64rem] font-medium tracking-wide text-slate-600">AI · WORKFLOWS · SOFTWARE</span>
-      </span>
-    </Link>
-  );
-}
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [activeHomeSection, setActiveHomeSection] = useState<string | null>(null);
 
-  function isActive(href: string, label: string) {
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sections = ["services", "process"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      () => {
+        const activationStart = window.innerHeight * 0.35;
+        const activationEnd = window.innerHeight * 0.45;
+        const visibleSection = sections
+          .filter((section) => {
+            const bounds = section.getBoundingClientRect();
+            return bounds.top <= activationEnd && bounds.bottom >= activationStart;
+          })
+          .sort((first, second) =>
+            Math.abs(first.getBoundingClientRect().top - activationStart)
+            - Math.abs(second.getBoundingClientRect().top - activationStart),
+          )[0];
+        setActiveHomeSection(visibleSection?.id ?? null);
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  function isActive(href: string) {
     const path = href.split("#")[0] || "/";
-    if (path === "/") return pathname === "/" && label === "Services";
+    if (pathname === "/") {
+      const section = href.split("#")[1];
+      return Boolean(section && section === activeHomeSection);
+    }
     return pathname === path;
   }
 
@@ -47,11 +66,14 @@ export function SiteHeader() {
       <div className="section-wrap flex h-[4.5rem] items-center justify-between gap-5">
         <BrandMark />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link key={item.label} href={item.href} aria-current={isActive(item.href, item.label) ? "page" : undefined} className={"inline-flex min-h-11 items-center text-[0.83rem] font-medium transition-colors hover:text-ink " + (isActive(item.href, item.label) ? "text-emerald-800" : "text-slate-600")}>
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link key={item.label} href={item.href} aria-current={active ? "page" : undefined} className={"inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-ink " + (active ? "text-emerald-800" : "text-slate-600")}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           {site.calUrl ? (
@@ -60,7 +82,7 @@ export function SiteHeader() {
             </a>
           ) : (
             <Link href="/contact" onClick={() => trackCallIntent("header")} className={buttonVariants({ size: "default" }) + " h-11 gap-1.5 rounded-full px-4"}>
-              Book a call <ArrowUpRight size={15} />
+              Start a conversation <ArrowUpRight size={15} />
             </Link>
           )}
         </div>
@@ -74,17 +96,20 @@ export function SiteHeader() {
               <SheetDescription className="text-white/60">Practical automation, built around your work.</SheetDescription>
             </SheetHeader>
             <nav className="flex flex-col gap-1 py-3" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive(item.href, item.label) ? "page" : undefined}
-                  className={"min-h-11 rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-white/10 hover:text-white " + (isActive(item.href, item.label) ? "bg-white/10 text-white" : "text-white/85")}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={"min-h-11 rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-white/10 hover:text-white " + (active ? "bg-white/10 text-white" : "text-white/85")}
+                  >
+                      {item.label}
+                  </Link>
+                );
+              })}
             </nav>
             <div className="mt-4 flex flex-col gap-3">
               {site.calUrl ? (
@@ -93,7 +118,7 @@ export function SiteHeader() {
                 </a>
               ) : (
                 <Link href="/contact" onClick={() => { trackCallIntent("mobile_menu"); setOpen(false); }} className={buttonVariants({ size: "lg" }) + " h-12 rounded-full"}>
-                  Book a call
+                  Start a conversation
                 </Link>
               )}
             </div>

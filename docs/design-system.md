@@ -22,5 +22,5 @@ The site uses one mixed premium theme, not a light/dark mode:
 - Use the existing shadcn UI components and their theme tokens for new controls.
 - Interactive targets should be at least 44px where practical; icon-only controls need accessible names and visible keyboard focus.
 - Preserve semantic links, labels, keyboard navigation, and reduced-motion behavior.
-- Keep the inquiry actions icon-only and preserve the WhatsApp contact flow.
+- Use a labelled green WhatsApp pill with the visible text “Chat on WhatsApp” for page-level inquiry actions. Reserve icon-only buttons for project cards, the footer, and the floating action.
 - Use `next/image` for project and screenshot media. Optimize local and Vercel Blob images; leave arbitrary external URLs unoptimized unless their host is explicitly trusted.

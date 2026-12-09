@@ -26,5 +26,5 @@ export function LogoutButton() {
       setBusy(false);
     }
   }
-  return <Button type="button" variant="outline" disabled={busy} onClick={logout} className="h-10 rounded-full border-ink/10 bg-white px-4"><LogOut size={15} /> {busy ? "Signing out…" : "Sign out"}</Button>;
+  return <Button type="button" variant="outline" disabled={busy} onClick={logout} className="min-h-11 rounded-full border-ink/10 bg-white px-4"><LogOut size={15} /> {busy ? "Signing out…" : "Sign out"}</Button>;
 }

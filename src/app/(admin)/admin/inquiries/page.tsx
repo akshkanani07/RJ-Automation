@@ -66,14 +66,14 @@ export default async function AdminInquiriesPage({ searchParams }: { searchParam
         <form method="get" className="mt-7 grid gap-3 rounded-2xl border border-ink/8 bg-white p-4 shadow-sm sm:grid-cols-[1fr_180px_auto]">
           <label className="relative">
             <span className="sr-only">Search inquiries</span>
-            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
             <input
               type="search"
               name="q"
               maxLength={100}
               defaultValue={filters.query}
               placeholder="Search name, company, phone, message…"
-              className="h-11 w-full rounded-lg border border-ink/15 bg-white pl-10 pr-3 text-sm text-ink placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+              className="h-11 w-full rounded-lg border border-ink/15 bg-white pl-10 pr-3 text-sm text-ink placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
             />
           </label>
           <label>

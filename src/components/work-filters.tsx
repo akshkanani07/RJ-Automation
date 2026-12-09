@@ -30,7 +30,7 @@ export function WorkFilters({ projects }: { projects: ProjectRecord[] }) {
       <div className="mt-10 grid gap-3 rounded-2xl border border-ink/8 bg-white p-3 shadow-sm sm:grid-cols-[1fr_190px_220px] sm:p-4">
         <label className="relative">
           <span className="sr-only">Search case studies</span>
-          <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600" />
           <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects or tools…" className="h-11 rounded-xl border-ink/10 bg-ivory pl-10 text-sm" />
         </label>
         <Select value={tool ?? "__all"} onValueChange={(value) => setTool(value === "__all" ? null : value)}>

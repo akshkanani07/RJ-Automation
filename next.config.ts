@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "connect-src 'self' https://*.vercel-insights.com https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.eu.sentry.io",
-      "frame-src 'self' https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com",
+      "frame-src 'self' https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com https://www.youtube-nocookie.com https://www.loom.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

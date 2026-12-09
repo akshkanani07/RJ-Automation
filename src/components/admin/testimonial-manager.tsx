@@ -113,7 +113,7 @@ export function TestimonialManager({ testimonials }: { testimonials: AdminTestim
           />
           <span>I have the client’s approval to publish this quote and name.</span>
         </label>
-        <label className={`flex items-center gap-3 text-sm font-medium ${form.approvedByClient ? "text-ink" : "text-slate-400"}`}>
+        <label className={`flex min-h-11 items-center gap-3 text-sm font-medium ${form.approvedByClient ? "text-ink" : "text-slate-600"}`}>
           <input
             type="checkbox"
             checked={form.published}
@@ -148,8 +148,8 @@ export function TestimonialManager({ testimonials }: { testimonials: AdminTestim
             </div>
             <blockquote className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-600">“{item.quote}”</blockquote>
             <div className="mt-4 flex gap-2 border-t border-ink/8 pt-4">
-              <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => startEdit(item)}><Pencil size={14} /> Edit</Button>
-              <Button type="button" variant="destructive" size="sm" disabled={busy} onClick={() => void remove(item)}><Trash2 size={14} /> Delete</Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => startEdit(item)} className="min-h-11 px-4"><Pencil size={14} /> Edit</Button>
+              <Button type="button" variant="destructive" disabled={busy} onClick={() => void remove(item)} className="min-h-11 px-4"><Trash2 size={14} /> Delete</Button>
             </div>
           </article>
         )) : (

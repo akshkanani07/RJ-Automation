@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Clock3, IndianRupee, Sparkles } from "lucide-react";
+import { Clock3, IndianRupee, Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { calculateAutomationRoi, type AutomationRoiInputs } from "@/lib/automation-roi";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 type InputKey = keyof AutomationRoiInputs;
 type InputValues = Record<InputKey, string>;
@@ -123,7 +123,10 @@ export function RoiCalculator() {
             <CardTitle className="display-heading mt-2 text-2xl font-semibold text-white sm:text-3xl">What the reclaimed time may be worth</CardTitle>
             <p className="text-sm leading-6 text-white/60">Based on the assumptions you entered—not a promise or a project quote.</p>
           </CardHeader>
-          <CardContent className="space-y-4 px-6 pb-7 sm:px-8 sm:pb-8" aria-live="polite">
+          <CardContent className="space-y-4 px-6 pb-7 sm:px-8 sm:pb-8">
+            <p className="sr-only" aria-live="polite" aria-atomic="true">
+              Estimate: {formatHours(result.monthlyHoursRecovered)} hours potentially recovered each month; first-year ROI {result.firstYearRoiPercent === null ? "not available until a cost is entered" : `${result.firstYearRoiPercent.toLocaleString("en-IN", { maximumFractionDigits: 1 })} percent`}.
+            </p>
             <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:p-6">
               <div className="flex items-center gap-2 text-sm text-white/65"><Clock3 size={16} /> Potential time recovered</div>
               <p className="mt-3 font-[family-name:var(--font-jakarta)] text-4xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -168,12 +171,7 @@ export function RoiCalculator() {
           <h2 className="display-heading mt-2 text-2xl font-semibold text-ink">Use the estimate to start a real conversation.</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">We can check the workflow, assumptions, and a right-sized next step together.</p>
         </div>
-        <Link
-          href="/contact"
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-emerald px-5 text-sm font-semibold text-ink transition-colors hover:bg-emerald/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2"
-        >
-          Discuss this estimate <ArrowRight size={16} />
-        </Link>
+        <WhatsAppButton appearance="pill" size="lg" className="shrink-0" />
       </div>
     </div>
   );

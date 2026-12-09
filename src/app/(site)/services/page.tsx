@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bot, Braces, Database, MessageCircle, Workflow, Zap } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -7,6 +6,7 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { serviceList } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { ServiceIcon } from "@/components/service-icon";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -14,7 +14,6 @@ export const metadata: Metadata = pageMetadata({
   pathname: "/services",
 });
 
-const icons = [Workflow, Bot, MessageCircle, Zap, Database, Braces, Workflow];
 export default function ServicesPage() {
   return (
     <>
@@ -23,7 +22,7 @@ export default function ServicesPage() {
           <p className="eyebrow text-gold">SERVICES / PRACTICAL BY DESIGN</p>
           <h1 className="display-heading mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">Automation should make good work easier—not add another thing to manage.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">I design and build the connections, assistants, and focused tools that take friction out of everyday operations. Scope stays clear, and your team stays in control.</p>
-          <div className="mt-8"><WhatsAppButton size="lg" /></div>
+          <div className="mt-8"><WhatsAppButton appearance="pill" size="lg" /></div>
         </div>
       </section>
       <section className="bg-ivory py-20 sm:py-24">
@@ -31,13 +30,12 @@ export default function ServicesPage() {
           <SectionHeading eyebrow="WAYS I CAN HELP" title="Start with the bottleneck. Choose the right-sized fix." description="Projects can be a contained workflow or a wider system integration. The first step is understanding the work and the risks—not picking a tool." />
           <div className="mt-12 space-y-5">
             {serviceList.map((service, index) => {
-              const Icon = icons[index];
               return (
                 <MotionReveal key={service.title} delay={Math.min(index * 0.04, 0.2)}>
                   <article className="grid gap-6 rounded-3xl border border-ink/8 bg-white p-6 shadow-[0_12px_35px_rgba(11,16,32,0.04)] sm:grid-cols-[0.85fr_1.15fr] sm:p-8 lg:gap-12">
                     <div>
-                      <span className="grid size-12 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={22} /></span>
-                      <p className="eyebrow mt-6 text-[0.61rem] text-slate-400">SERVICE 0{index + 1}</p>
+                      <ServiceIcon icon={service.icon} />
+                      <p className="eyebrow mt-6 text-slate-600">SERVICE 0{index + 1}</p>
                       <h2 className="display-heading mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{service.title}</h2>
                       <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600">{service.description}</p>
                     </div>
@@ -51,7 +49,7 @@ export default function ServicesPage() {
                       <div className="rounded-2xl bg-mist p-5">
                         <p className="eyebrow text-violet">TOOLS THAT MAY FIT</p>
                         <div className="mt-4 flex flex-wrap gap-2">{service.tools.map((tool) => <span key={tool} className="rounded-full border border-ink/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">{tool}</span>)}</div>
-                        <p className="mt-4 text-xs leading-5 text-slate-500">The stack is chosen around your current systems, data, and team—not the other way around.</p>
+                        <p className="mt-4 text-xs leading-5 text-slate-600">The stack is chosen around your current systems, data, and team—not the other way around.</p>
                       </div>
                       <div className="flex items-center justify-between gap-3 border-t border-ink/8 pt-4 sm:col-span-2">
                         <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">
@@ -76,7 +74,7 @@ export default function ServicesPage() {
               Estimate your ROI <ArrowRight size={15} />
             </Link>
           </div>
-          <WhatsAppButton size="lg" className="shrink-0" />
+          <WhatsAppButton appearance="pill" size="lg" className="shrink-0" />
         </div>
       </section>
     </>

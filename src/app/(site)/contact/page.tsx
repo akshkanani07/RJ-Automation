@@ -42,14 +42,16 @@ export default async function ContactPage() {
                 <div className="flex items-start gap-3 text-sm text-slate-600"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-violet"><Clock3 size={17} /></span><span className="pt-2">{settings.workingHours}</span></div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-[1.75rem] border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#e6f5ee] text-emerald-800"><CalendarDays size={18} /></span>
-                <div><p className="eyebrow text-emerald-800">BOOK A CALL</p><p className="mt-1 text-sm font-semibold text-ink">A short, no-pressure introduction</p></div>
+            {site.calUrl && (
+              <div className="overflow-hidden rounded-[1.75rem] border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 place-items-center rounded-xl bg-[#e6f5ee] text-emerald-800"><CalendarDays size={18} /></span>
+                  <div><p className="eyebrow text-emerald-800">BOOK A CALL</p><p className="mt-1 text-sm font-semibold text-ink">A short, no-pressure introduction</p></div>
+                </div>
+                <p className="mt-5 text-sm leading-6 text-slate-600">Prefer a call? Use the form to send your preferred time and I&apos;ll arrange it directly.</p>
+                <iframe title="Book a call with RJ Automation" src={site.calUrl} className="mt-5 h-[480px] w-full rounded-xl border border-ink/8 bg-ivory" loading="lazy" />
               </div>
-              <p className="mt-5 text-sm leading-6 text-slate-600">Prefer a call? Use the form to send your preferred time and I&apos;ll arrange it directly.</p>
-              {site.calUrl && <iframe title="Book a call with RJ Automation" src={site.calUrl} className="mt-5 h-[480px] w-full rounded-xl border border-ink/8 bg-ivory" loading="lazy" />}
-            </div>
+            )}
             <p className="px-1 text-xs leading-5 text-slate-500">For your privacy, don’t send passwords, API keys, or sensitive customer information in this form.</p>
           </aside>
         </div>

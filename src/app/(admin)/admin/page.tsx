@@ -73,7 +73,7 @@ export default async function AdminDashboard() {
                       <TableRow key={project.id} className="bg-white">
                         <TableCell className="pl-5">
                           <span className="block max-w-[260px] truncate font-semibold text-ink">{project.title}</span>
-                          {project.isSample && <span className="mt-1 inline-block text-[0.62rem] font-semibold uppercase tracking-wider text-[#936b20]">Editable sample</span>}
+                          {project.isSample && <span className="mt-1 inline-block text-xs font-semibold uppercase tracking-wider text-[#805b1c]">Editable sample</span>}
                         </TableCell>
                         <TableCell className="text-xs text-slate-600">{project.industry}</TableCell>
                         <TableCell><Badge variant={project.published ? "default" : "outline"} className={project.published ? "rounded-full bg-emerald/12 text-emerald-900 hover:bg-emerald/12" : "rounded-full"}>{project.published ? "Published" : "Draft"}</Badge></TableCell>

@@ -9,6 +9,7 @@ import {
   defaultPublicSiteSettings,
   resolvePublicSiteSettings,
 } from "../src/lib/site-settings-defaults";
+import { DEFAULT_CONTACT_EMAIL } from "../src/lib/site";
 
 test("testimonial publishing requires explicit client approval", () => {
   const draft = testimonialInputSchema.safeParse({
@@ -36,6 +37,7 @@ test("testimonial publishing requires explicit client approval", () => {
 });
 
 test("public site content falls back to configured defaults for empty DB values", () => {
+  assert.equal(DEFAULT_CONTACT_EMAIL, "rabadiyajeet70741@gmail.com");
   assert.deepEqual(resolvePublicSiteSettings(null), defaultPublicSiteSettings);
   assert.deepEqual(resolvePublicSiteSettings({
     contactEmail: "",
