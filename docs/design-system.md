@@ -16,6 +16,7 @@ The site uses one mixed premium theme, not a light/dark mode:
 - Keep content within the shared `section-wrap` width and preserve the generous spacing and dark/light section rhythm.
 - Public content should reflow from 360px upward without horizontal page scrolling.
 - Keep one clear page-level `h1`; shared `SectionHeading` supports an `h1` variant for routes that use it as their page title.
+- Keep claims and statistics grounded in editable Site Settings or verifiable facts. Sample projects and mock interfaces must remain explicitly illustrative.
 
 ## Interaction and accessibility
 
@@ -24,3 +25,12 @@ The site uses one mixed premium theme, not a light/dark mode:
 - Preserve semantic links, labels, keyboard navigation, and reduced-motion behavior.
 - Use a labelled green WhatsApp pill with the visible text “Chat on WhatsApp” for page-level inquiry actions. Reserve icon-only buttons for project cards, the footer, and the floating action.
 - Use `next/image` for project and screenshot media. Optimize local and Vercel Blob images; leave arbitrary external URLs unoptimized unless their host is explicitly trusted.
+
+## Visual components
+
+- `FounderCard` presents the solo founder, role, first-person working note, and the supplied portrait. It uses a gradient ring and falls back to a branded JR monogram if neither local portrait file exists.
+- `GeneratedCover` creates a deterministic, project-specific workflow illustration when a project has no uploaded cover. Display “Sample cover” only for sample projects; keep the art decorative to assistive technology.
+- `WhatsAppChatMockup`, `WorkflowCanvasMockup`, and `DashboardMockup` are responsive HTML/SVG product illustrations. They contain no client data and visibly carry an “Illustration” label with a concise accessible name.
+- `ToolsMarquee` shows monochrome tool-name chips, pauses on hover/focus, and becomes static for reduced-motion preferences. Its duplicated visual row is hidden from assistive technology; the screen-reader list supplies tool names.
+- `StatsStrip` reads its values from public Site Settings. Only all-numeric values count up, once when visible, and that effect is skipped for reduced motion.
+- `EmptyState` replaces plain dashed boxes with a small workflow illustration, a concise honest message, and a contact link.

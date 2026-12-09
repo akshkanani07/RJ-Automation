@@ -38,6 +38,8 @@ test("testimonial publishing requires explicit client approval", () => {
 
 test("public site content falls back to configured defaults for empty DB values", () => {
   assert.equal(DEFAULT_CONTACT_EMAIL, "rabadiyajeet70741@gmail.com");
+  assert.equal(defaultPublicSiteSettings.founderName, "Mr. Jeet Rabadiya");
+  assert.equal(defaultPublicSiteSettings.founderRole, "Founder & Automation Partner");
   assert.deepEqual(resolvePublicSiteSettings(null), defaultPublicSiteSettings);
   assert.deepEqual(resolvePublicSiteSettings({
     contactEmail: "",
@@ -45,6 +47,9 @@ test("public site content falls back to configured defaults for empty DB values"
     location: null,
     workingHours: "",
     aboutCopy: null,
+    founderName: null,
+    founderRole: "",
+    stats: null,
   }), defaultPublicSiteSettings);
 });
 
@@ -55,6 +60,9 @@ test("public site content uses saved values without changing their text", () => 
     location: "Ahmedabad, India",
     workingHours: "Weekdays, 10am–6pm",
     aboutCopy: "I build careful systems for growing teams.",
+    founderName: "Founder Example",
+    founderRole: "Automation Partner",
+    stats: [{ value: "One", label: "direct point of contact" }],
   });
 
   assert.equal(resolved.email, "owner@example.com");
@@ -62,6 +70,9 @@ test("public site content uses saved values without changing their text", () => 
   assert.equal(resolved.location, "Ahmedabad, India");
   assert.equal(resolved.workingHours, "Weekdays, 10am–6pm");
   assert.equal(resolved.aboutCopy, "I build careful systems for growing teams.");
+  assert.equal(resolved.founderName, "Founder Example");
+  assert.equal(resolved.founderRole, "Automation Partner");
+  assert.deepEqual(resolved.stats, [{ value: "One", label: "direct point of contact" }]);
 });
 
 test("inquiry notes and insight drafts are validated", () => {

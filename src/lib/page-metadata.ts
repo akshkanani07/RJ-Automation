@@ -12,7 +12,7 @@ export function pageMetadata({
   title,
   description,
   pathname,
-  image = "/opengraph-image",
+  image,
   noIndex = false,
 }: PageMetadataInput): Metadata {
   return {
@@ -25,13 +25,13 @@ export function pageMetadata({
       title,
       description,
       url: pathname,
-      images: [image],
+      ...(image ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      ...(image ? { images: [image] } : {}),
     },
   };
 }

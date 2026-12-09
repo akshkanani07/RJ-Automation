@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { Badge } from "@/components/ui/badge";
 import { canOptimizeImage } from "@/lib/image-optimization";
+import { GeneratedCover } from "@/components/generated-cover";
 
 export function ProjectCard({ project }: { project: ProjectRecord }) {
   const projectUrl = new URL(`/work/${encodeURIComponent(project.slug)}`, site.url).toString();
@@ -13,14 +14,18 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden">
       <Link href={`/work/${project.slug}`} className="relative block aspect-[1.55/1] overflow-hidden bg-[linear-gradient(135deg,#e7f6ef,#eef0ff_55%,#fff5df)]" aria-label={`Read case study: ${project.title}, ${project.industry}`}>
-        <Image
-          src={project.coverImage || "/work-placeholder.svg"}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")}
-        />
+        {project.coverImage ? (
+          <Image
+            src={project.coverImage}
+            alt={`${project.title} cover`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            unoptimized={!canOptimizeImage(project.coverImage)}
+          />
+        ) : (
+          <GeneratedCover slug={project.slug} isSample={project.isSample} className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]" />
+        )}
         <span className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
         <span className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-xs font-medium text-ink backdrop-blur">
           {project.industry}

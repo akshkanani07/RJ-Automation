@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Clock3 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ServiceIcon } from "@/components/service-icon";
+import { ServiceMockup } from "@/components/product-mockups";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceList, site } from "@/lib/site";
@@ -67,13 +68,18 @@ export default async function ServiceDetailPage({ params }: RouteParams) {
           <Link href="/services" className="inline-flex min-h-11 items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
             <ArrowLeft size={15} /> All services
           </Link>
-          <div className="mt-6"><ServiceIcon icon={service.icon} /></div>
-          <p className="eyebrow mt-7 text-gold">SERVICES / PRACTICAL BY DESIGN</p>
-          <h1 className="display-heading mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">{service.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/65">{service.detail}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <WhatsAppButton appearance="pill" size="lg" message={{ type: "service", serviceName: service.title }} />
-            <span className="inline-flex items-center gap-2 text-sm text-white/50"><Clock3 size={15} /> Scope and timing shaped around your process</span>
+          <div className="mt-8 grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <div><ServiceIcon icon={service.icon} /></div>
+              <p className="eyebrow mt-7 text-gold">SERVICES / PRACTICAL BY DESIGN</p>
+              <h1 className="display-heading mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">{service.title}</h1>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-white/65">{service.detail}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <WhatsAppButton appearance="pill" size="lg" message={{ type: "service", serviceName: service.title }} />
+                <span className="inline-flex items-center gap-2 text-sm text-white/65"><Clock3 size={15} /> Scope and timing shaped around your process</span>
+              </div>
+            </div>
+            <ServiceMockup slug={service.slug} />
           </div>
         </div>
       </header>

@@ -10,6 +10,7 @@ import { site } from "@/lib/site";
 import { canOptimizeImage } from "@/lib/image-optimization";
 import { pageMetadata } from "@/lib/page-metadata";
 import { MarkdownContent } from "@/components/markdown-content";
+import { GeneratedCover } from "@/components/generated-cover";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.title,
     description: project.description,
     pathname: `/work/${encodeURIComponent(project.slug)}`,
-    image: project.coverImage || "/opengraph-image",
+    image: project.coverImage ?? undefined,
     noIndex: project.isSample,
   });
 }
@@ -59,9 +60,15 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="bg-ivory pb-20">
         <div className="section-wrap">
           <div className="-mt-2 overflow-hidden rounded-[1.75rem] border border-white/60 bg-mist shadow-[0_25px_70px_rgba(11,16,32,0.12)]">
-            <div className="relative aspect-[16/8] min-h-[260px] w-full">
-              <Image src={project.coverImage || "/work-placeholder.svg"} alt={project.title} fill sizes="100vw" className="object-cover" unoptimized={!canOptimizeImage(project.coverImage || "/work-placeholder.svg")} preload />
-            </div>
+            {project.coverImage ? (
+              <div className="relative aspect-[16/8] min-h-[260px] w-full">
+                <Image src={project.coverImage} alt={project.title} fill sizes="100vw" className="object-cover" unoptimized={!canOptimizeImage(project.coverImage)} preload />
+              </div>
+            ) : (
+              <div className="relative aspect-[16/8] min-h-[260px] w-full">
+                <GeneratedCover slug={project.slug} isSample={project.isSample} className="absolute inset-0" />
+              </div>
+            )}
           </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-16">
             <article className="space-y-10">

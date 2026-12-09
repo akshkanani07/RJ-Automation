@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { ProjectRecord } from "@/lib/sample-projects";
+import { EmptyState } from "@/components/empty-state";
 
 export function WorkFilters({ projects }: { projects: ProjectRecord[] }) {
   const [query, setQuery] = useState("");
@@ -61,10 +62,13 @@ export function WorkFilters({ projects }: { projects: ProjectRecord[] }) {
           {filtered.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
       ) : (
-        <div className="mt-6 rounded-2xl border border-dashed border-ink/15 bg-white p-10 text-center">
-          <p className="font-[family-name:var(--font-jakarta)] text-lg font-semibold text-ink">No projects match those filters.</p>
-          <p className="mt-2 text-sm text-slate-500">Try another search or clear the selected filters.</p>
-        </div>
+        <EmptyState
+          className="mt-6"
+          title={projects.length === 0 ? "There are no public case studies yet." : "No projects match those filters."}
+          description={projects.length === 0
+            ? "Share the process you would like to improve and we can discuss a useful next step."
+            : "Try another search or clear the selected filters. You can also get in touch to talk through a workflow."}
+        />
       )}
     </>
   );

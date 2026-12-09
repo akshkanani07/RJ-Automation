@@ -1,9 +1,12 @@
+import type { SiteStat } from "@/lib/site-settings-schema";
+
 export const DEFAULT_CONTACT_EMAIL = "rabadiyajeet70741@gmail.com";
 
 export const site = {
   name: "RJ Automation",
   shortName: "RJ",
   founderName: "Mr. Jeet Rabadiya",
+  founderRole: "Founder & Automation Partner",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Practical AI and workflow automation for growing businesses. Thoughtful systems, built and supported by one hands-on automation partner.",
@@ -27,7 +30,7 @@ export const site = {
     { value: "One", label: "direct point of contact" },
     { value: "5 steps", label: "from first call to handover" },
     { value: "Your stack", label: "connected, not replaced" },
-  ],
+  ] satisfies readonly SiteStat[],
 } as const;
 
 export const navigation = [

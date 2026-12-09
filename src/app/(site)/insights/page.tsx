@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getPublishedInsights } from "@/lib/insights";
+import { EmptyState } from "@/components/empty-state";
 
 export const metadata: Metadata = pageMetadata({
   title: "Insights",
@@ -40,10 +41,11 @@ export default async function InsightsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-ink/15 bg-white px-6 py-14 text-center">
-              <h2 className="display-heading text-2xl font-semibold text-ink">Thoughtful notes are on the way.</h2>
-              <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-600">New articles will appear here after they are reviewed and published by RJ Automation.</p>
-            </div>
+            <EmptyState
+              title="No articles are published yet."
+              description="If you have a question about a process or automation, get in touch and we can talk it through."
+              contactLabel="Start a conversation"
+            />
           )}
         </div>
       </section>

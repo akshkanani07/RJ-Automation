@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { siteStatsSchema } from "@/lib/site-settings-schema";
 
 export const inquiryStatusSchema = z.enum(["NEW", "CONTACTED", "CLOSED"]);
 
@@ -33,4 +34,7 @@ export const publicSiteSettingsSchema = z.object({
   location: z.string().trim().min(2).max(120),
   workingHours: z.string().trim().min(2).max(120),
   aboutCopy: z.string().trim().min(20).max(1200),
+  founderName: z.string().trim().min(2).max(100),
+  founderRole: z.string().trim().min(2).max(120),
+  stats: siteStatsSchema,
 });

@@ -5,13 +5,18 @@ import { buttonVariants } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { MotionReveal } from "@/components/motion-reveal";
-import { WorkflowVisual } from "@/components/sections/workflow-visual";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ServiceIcon } from "@/components/service-icon";
+import { WorkflowCanvasMockup } from "@/components/product-mockups";
+import { ToolsMarquee } from "@/components/tools-marquee";
+import { StatsStrip } from "@/components/stats-strip";
+import { FounderCard } from "@/components/founder-card";
+import { EmptyState } from "@/components/empty-state";
 import { processSteps, serviceList, site } from "@/lib/site";
 import type { ProjectRecord } from "@/lib/sample-projects";
 import type { PublishedTestimonial } from "@/lib/testimonials";
 import { TrackedLink } from "@/components/tracked-link";
+import type { PublicSiteSettings } from "@/lib/site-settings-defaults";
 
 const faqs = [
   {
@@ -39,20 +44,22 @@ const faqs = [
 export function HomeSections({
   projects,
   testimonials,
+  settings,
 }: {
   projects: ProjectRecord[];
   testimonials: PublishedTestimonial[];
+  settings: PublicSiteSettings;
 }) {
   return (
     <>
       <section className="dark-surface relative overflow-hidden">
-        <div className="section-wrap grid min-h-[650px] items-center gap-8 pb-16 pt-14 md:min-h-[690px] md:grid-cols-[1.04fr_0.96fr] md:gap-4 md:pb-20 md:pt-12">
-          <div className="relative z-10 max-w-2xl">
+        <div className="section-wrap grid grid-cols-1 min-h-[650px] items-center gap-8 pb-16 pt-14 md:min-h-[690px] md:grid-cols-[1.04fr_0.96fr] md:gap-4 md:pb-20 md:pt-12">
+          <div className="relative z-10 min-w-0 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald/25 bg-emerald/[0.08] px-3.5 py-2 text-xs font-medium text-emerald-100">
               <span className="size-1.5 rounded-full bg-emerald shadow-[0_0_12px_#10b981]" />
               ONE PARTNER. THOUGHTFUL AUTOMATION.
             </div>
-            <h1 className="display-heading mt-7 max-w-[720px] text-[2.85rem] font-semibold leading-[1.06] text-white sm:text-5xl md:text-[4.25rem]">
+            <h1 className="display-heading mt-7 max-w-[720px] text-[2.25rem] font-semibold leading-[1.06] text-white sm:text-5xl md:text-[4.25rem]">
               Less busywork.<br />
               <span className="bg-gradient-to-r from-emerald via-[#83e0bd] to-[#c3a9ff] bg-clip-text text-transparent">More room to grow.</span>
             </h1>
@@ -74,13 +81,13 @@ export function HomeSections({
               </Link>
               <WhatsAppButton appearance="pill" size="lg" className="shrink-0 whitespace-nowrap" />
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/70">
-              <span className="eyebrow mr-1 text-white/70">TOOLS I WORK WITH</span>
-              {site.tools.map((tool, i) => <span key={tool} className="inline-flex items-center gap-3">{i > 0 && <span className="size-1 rounded-full bg-white/25" />}{tool}</span>)}
+            <div className="mt-10 border-t border-white/10 pt-5">
+              <p className="eyebrow mb-3 text-white/70">TOOLS &amp; PLATFORMS</p>
+              <ToolsMarquee tools={site.tools} />
             </div>
           </div>
-          <div className="relative -mx-4 mt-2 md:mx-0 md:mt-0">
-            <WorkflowVisual />
+          <div className="relative -mx-4 mt-2 min-w-0 md:mx-0 md:mt-0">
+            <WorkflowCanvasMockup />
           </div>
         </div>
         <a href="#services" aria-label="Scroll to services" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-xs tracking-[0.13em] text-white/70 md:flex">
@@ -88,16 +95,7 @@ export function HomeSections({
         </a>
       </section>
 
-      <section className="border-b border-ink/5 bg-white">
-        <div className="section-wrap grid grid-cols-1 divide-y divide-ink/10 py-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-7">
-          {site.stats.map((stat, index) => (
-            <div key={stat.label} className={`flex items-baseline gap-3 py-3 sm:justify-center sm:py-0 ${index === 0 ? "sm:justify-start" : ""}`}>
-              <span className="font-[family-name:var(--font-jakarta)] text-2xl font-bold tracking-tight text-ink sm:text-[1.65rem]">{stat.value}</span>
-              <span className="text-sm text-slate-500">{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <StatsStrip stats={settings.stats} />
 
       <section id="services" className="scroll-mt-24 bg-ivory py-20 sm:py-24">
         <div className="section-wrap">
@@ -155,28 +153,24 @@ export function HomeSections({
             ))}
           </div>
           {projects.length === 0 && (
-            <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-ink/15 p-8 text-center text-slate-600">
-              <p>New case studies are on the way. Have a workflow to improve?</p>
-              <WhatsAppButton appearance="pill" />
-            </div>
+            <EmptyState
+              className="mt-10"
+              title="No featured examples are selected right now."
+              description="I can still help you map a repetitive process and decide whether automation is a sensible fit."
+            />
           )}
         </div>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
-        <div className="section-wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr] md:items-center">
-          <div className="rounded-[1.75rem] bg-[#f4f0ff] p-7 sm:p-9">
-            <p className="eyebrow text-violet">A working principle</p>
-            <p className="display-heading mt-5 text-3xl font-semibold leading-tight text-ink sm:text-4xl">Every workflow should be easy to understand and step into.</p>
-            <p className="mt-5 text-sm leading-6 text-slate-600">Clear scope, visible handoffs, and documentation for the people who use the system.</p>
+        <div className="section-wrap grid items-center gap-9 lg:grid-cols-[0.82fr_1.18fr]">
+          <div>
+            <p className="eyebrow text-emerald-800">HOW I WORK</p>
+            <h2 className="display-heading mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">Clear choices. Useful systems. A handover you can own.</h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">I work directly with the people closest to a process, explain the trade-offs, and keep human review where it matters. There is one direct point of contact throughout.</p>
+            <Link href="/about" className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">Meet your automation partner <ArrowRight size={15} /></Link>
           </div>
-          <div className="max-w-xl">
-            <p className="eyebrow text-emerald-800">One point of contact</p>
-            <h2 className="display-heading mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">Built with care. Handed over with confidence.</h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">I start with the actual process, keep decisions visible, and build with the people who will use the workflow.</p>
-            <p className="mt-5 text-xs leading-5 text-slate-500">I don’t publish invented testimonials. Client feedback is shared here only with permission.</p>
-            <Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">Meet your automation partner <ArrowRight size={15} /></Link>
-          </div>
+          <FounderCard name={settings.founderName} role={settings.founderRole} note={settings.aboutCopy} />
         </div>
       </section>
 

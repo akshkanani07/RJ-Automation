@@ -18,6 +18,9 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
         location: true,
         workingHours: true,
         aboutCopy: true,
+        founderName: true,
+        founderRole: true,
+        stats: true,
       },
     });
     return resolvePublicSiteSettings(record);

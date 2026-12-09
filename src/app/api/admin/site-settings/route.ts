@@ -24,6 +24,9 @@ export async function PUT(request: Request) {
     location: parsed.data.location,
     workingHours: parsed.data.workingHours,
     aboutCopy: parsed.data.aboutCopy,
+    founderName: parsed.data.founderName,
+    founderRole: parsed.data.founderRole,
+    stats: parsed.data.stats,
   };
   try {
     await prisma.siteSettings.upsert({

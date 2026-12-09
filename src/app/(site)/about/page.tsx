@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { HeartHandshake, Lightbulb, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { FounderCard } from "@/components/founder-card";
+import { DashboardMockup } from "@/components/product-mockups";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getPublicSiteSettings } from "@/lib/site-settings";
@@ -24,42 +25,25 @@ export default async function AboutPage() {
   return (
     <>
       <section className="dark-surface relative overflow-hidden py-16 sm:py-20 lg:py-24">
-        <div className="section-wrap grid items-center gap-12 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
+        <div className="section-wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
           <div className="relative z-10 max-w-2xl">
             <p className="eyebrow text-gold">ABOUT / INDEPENDENT BY DESIGN</p>
-            <h1 className="display-heading mt-5 text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl">{site.founderName}</h1>
-            <p className="mt-4 text-base font-semibold text-emerald-100 sm:text-lg">Founder · RJ Automation</p>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">{settings.aboutCopy}</p>
+            <h1 className="display-heading mt-5 text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl">Automation should make good work easier.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">RJ Automation is a solo practice built around practical systems, clear decisions, and respect for the people doing the work.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm text-white/80">
                 <span className="size-2 rounded-full bg-emerald" />
-                {site.location}
+                {settings.location}
               </span>
               <WhatsAppButton appearance="pill" size="lg" />
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[440px] lg:mr-0">
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-emerald/20 via-violet/20 to-gold/15 blur-2xl" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 shadow-2xl shadow-ink/40">
-              <Image
-                src="/images/founder.webp"
-                alt={`${site.founderName}, founder of RJ Automation`}
-                fill
-                sizes="(max-width: 1024px) 90vw, 440px"
-                className="object-cover object-[center_28%]"
-                preload
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent px-6 pb-6 pt-20">
-                <p className="eyebrow text-emerald-100">YOUR DIRECT POINT OF CONTACT</p>
-                <p className="mt-2 font-[family-name:var(--font-jakarta)] text-xl font-semibold text-white">{site.founderName}</p>
-              </div>
-            </div>
-          </div>
+          <FounderCard name={settings.founderName} role={settings.founderRole} note={settings.aboutCopy} priority className="mx-auto w-full max-w-[600px] lg:mr-0" />
         </div>
       </section>
       <section className="bg-ivory py-20 sm:py-24">
         <div className="section-wrap">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <SectionHeading eyebrow="A SOLO PRACTICE, BY DESIGN" title="Useful automation, built with the people who will use it." description="One direct working relationship from the first process conversation through to handover." />
             <div className="max-w-3xl space-y-5 text-base leading-8 text-slate-600">
               <p>RJ Automation is an independent practice based in India, working remotely with businesses that want day-to-day operations to run with less friction. I work directly with the people closest to the process, so the solution starts with how the work actually happens.</p>
@@ -84,6 +68,14 @@ export default async function AboutPage() {
                 <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
               </article>
             ))}
+          </div>
+          <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow text-emerald-800">AN ILLUSTRATIVE INTERFACE</p>
+              <h2 className="display-heading mt-3 text-2xl font-semibold text-ink sm:text-3xl">Design for clarity, not decoration.</h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">This sample dashboard is an illustration of a possible internal view, not a client project or a promised outcome. A real interface should fit the records and decisions your team actually needs.</p>
+            </div>
+            <DashboardMockup />
           </div>
         </div>
       </section>

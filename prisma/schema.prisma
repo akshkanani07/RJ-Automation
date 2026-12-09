@@ -88,6 +88,9 @@ model SiteSettings {
   location     String?
   workingHours String?
   aboutCopy    String?  @db.Text
+  founderName  String?
+  founderRole  String?
+  stats        Json?
   updatedAt    DateTime @updatedAt
 }
 

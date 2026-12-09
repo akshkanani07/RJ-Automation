@@ -16,7 +16,7 @@
     "hash-password": "tsx scripts/hash-password.ts",
     "totp-setup": "tsx scripts/totp-setup.ts",
     "reset-password": "tsx scripts/reset-password.ts",
-    "test": "tsx --test tests/whatsapp.test.ts tests/auth.test.ts tests/admin-content.test.ts tests/automation-roi.test.ts tests/health.test.ts"
+    "test": "tsx --test tests/whatsapp.test.ts tests/auth.test.ts tests/admin-content.test.ts tests/automation-roi.test.ts tests/health.test.ts tests/generated-cover.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
