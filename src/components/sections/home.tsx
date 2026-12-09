@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { buttonVariants } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
+import { MotionReveal } from "@/components/motion-reveal";
 import { WorkflowVisual } from "@/components/sections/workflow-visual";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { processSteps, serviceList, site } from "@/lib/site";
@@ -115,15 +116,17 @@ export function HomeSections({
             <Link href="/services" className="eyebrow inline-flex shrink-0 items-center gap-2 pb-2 text-[0.68rem] text-ink hover:text-emerald-800">Explore all services <ArrowRight size={14} /></Link>
           </div>
           <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceList.map((service) => {
+            {serviceList.map((service, index) => {
               const Icon = iconMap[service.icon];
               return (
-                <article key={service.title} className="surface-card p-5 sm:p-6">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={20} strokeWidth={1.8} /></span>
-                  <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-[1.02rem] font-bold tracking-tight text-ink">{service.title}</h3>
-                  <p className="mt-2.5 text-sm leading-6 text-slate-600">{service.description}</p>
-                  <p className="eyebrow mt-5 text-[0.57rem] text-slate-600">{service.tools.join(" · ")}</p>
-                </article>
+                <MotionReveal key={service.title} delay={Math.min(index * 0.04, 0.2)}>
+                  <article className="surface-card h-full p-5 sm:p-6">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={20} strokeWidth={1.8} /></span>
+                    <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-[1.02rem] font-bold tracking-tight text-ink">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-6 text-slate-600">{service.description}</p>
+                    <p className="eyebrow mt-5 text-[0.57rem] text-slate-600">{service.tools.join(" · ")}</p>
+                  </article>
+                </MotionReveal>
               );
             })}
           </div>
@@ -135,12 +138,12 @@ export function HomeSections({
           <SectionHeading eyebrow="A clear path from idea to handover" title="A small, thoughtful process. No black box." description="You work directly with the person designing and building the automation—from the first conversation through to the handover." centered />
           <div className="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             <div className="absolute left-[8%] right-[8%] top-5 hidden h-px bg-gradient-to-r from-emerald/15 via-emerald/50 to-violet/20 lg:block" />
-            {processSteps.map((step) => (
-              <div key={step.number} className="relative">
+            {processSteps.map((step, index) => (
+              <MotionReveal key={step.number} className="relative" delay={Math.min(index * 0.04, 0.16)}>
                 <div className="relative z-10 grid size-10 place-items-center rounded-full border border-emerald/25 bg-ivory font-mono text-xs font-medium text-emerald-800 shadow-sm">{step.number}</div>
                 <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-lg font-bold text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
-              </div>
+              </MotionReveal>
             ))}
           </div>
         </div>
@@ -153,7 +156,11 @@ export function HomeSections({
             <Link href="/work" className="eyebrow inline-flex shrink-0 items-center gap-2 pb-2 text-[0.68rem] text-ink hover:text-emerald-800">View all work <ArrowRight size={14} /></Link>
           </div>
           <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.slice(0, 4).map((project) => <ProjectCard key={project.id} project={project} />)}
+            {projects.slice(0, 4).map((project, index) => (
+              <MotionReveal key={project.id} delay={Math.min(index * 0.05, 0.15)}>
+                <ProjectCard project={project} />
+              </MotionReveal>
+            ))}
           </div>
           {projects.length === 0 && (
             <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-ink/15 p-8 text-center text-slate-600">

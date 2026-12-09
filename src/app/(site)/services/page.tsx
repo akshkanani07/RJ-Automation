@@ -3,6 +3,7 @@ import { Bot, Braces, Database, MessageCircle, Workflow, Zap } from "lucide-reac
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
+import { MotionReveal } from "@/components/motion-reveal";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { serviceList } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -32,33 +33,35 @@ export default function ServicesPage() {
             {serviceList.map((service, index) => {
               const Icon = icons[index];
               return (
-                <article key={service.title} className="grid gap-6 rounded-3xl border border-ink/8 bg-white p-6 shadow-[0_12px_35px_rgba(11,16,32,0.04)] sm:grid-cols-[0.85fr_1.15fr] sm:p-8 lg:gap-12">
-                  <div>
-                    <span className="grid size-12 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={22} /></span>
-                    <p className="eyebrow mt-6 text-[0.61rem] text-slate-400">SERVICE 0{index + 1}</p>
-                    <h2 className="display-heading mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{service.title}</h2>
-                    <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600">{service.description}</p>
-                  </div>
-                  <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
+                <MotionReveal key={service.title} delay={Math.min(index * 0.04, 0.2)}>
+                  <article className="grid gap-6 rounded-3xl border border-ink/8 bg-white p-6 shadow-[0_12px_35px_rgba(11,16,32,0.04)] sm:grid-cols-[0.85fr_1.15fr] sm:p-8 lg:gap-12">
                     <div>
-                      <p className="eyebrow text-emerald-800">WHAT YOU GET</p>
-                      <ul className="mt-4 space-y-3">
-                        {service.outcomes.map((item) => <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" />{item}</li>)}
-                      </ul>
+                      <span className="grid size-12 place-items-center rounded-2xl bg-[#e6f5ee] text-emerald-800"><Icon size={22} /></span>
+                      <p className="eyebrow mt-6 text-[0.61rem] text-slate-400">SERVICE 0{index + 1}</p>
+                      <h2 className="display-heading mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{service.title}</h2>
+                      <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600">{service.description}</p>
                     </div>
-                    <div className="rounded-2xl bg-mist p-5">
-                      <p className="eyebrow text-violet">TOOLS THAT MAY FIT</p>
-                      <div className="mt-4 flex flex-wrap gap-2">{service.tools.map((tool) => <span key={tool} className="rounded-full border border-ink/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">{tool}</span>)}</div>
-                      <p className="mt-4 text-xs leading-5 text-slate-500">The stack is chosen around your current systems, data, and team—not the other way around.</p>
+                    <div className="grid gap-6 sm:grid-cols-2 sm:items-start">
+                      <div>
+                        <p className="eyebrow text-emerald-800">WHAT YOU GET</p>
+                        <ul className="mt-4 space-y-3">
+                          {service.outcomes.map((item) => <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald" />{item}</li>)}
+                        </ul>
+                      </div>
+                      <div className="rounded-2xl bg-mist p-5">
+                        <p className="eyebrow text-violet">TOOLS THAT MAY FIT</p>
+                        <div className="mt-4 flex flex-wrap gap-2">{service.tools.map((tool) => <span key={tool} className="rounded-full border border-ink/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">{tool}</span>)}</div>
+                        <p className="mt-4 text-xs leading-5 text-slate-500">The stack is chosen around your current systems, data, and team—not the other way around.</p>
+                      </div>
+                      <div className="flex items-center justify-between gap-3 border-t border-ink/8 pt-4 sm:col-span-2">
+                        <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">
+                          Explore this service <ArrowRight size={15} />
+                        </Link>
+                        <WhatsAppButton size="sm" message={{ type: "service", serviceName: service.title }} />
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-ink/8 pt-4 sm:col-span-2">
-                      <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-ink">
-                        Explore this service <ArrowRight size={15} />
-                      </Link>
-                      <WhatsAppButton size="sm" message={{ type: "service", serviceName: service.title }} />
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                </MotionReveal>
               );
             })}
           </div>
