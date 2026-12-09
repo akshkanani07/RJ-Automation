@@ -12,6 +12,7 @@ const nodes = [
 
 export function WorkflowVisual() {
   const reducedMotion = useReducedMotion();
+  const shouldAnimate = reducedMotion === false;
   return (
     <div className="relative mx-auto aspect-[1.08/0.85] w-full max-w-[560px]" aria-label="Illustration of an enquiry moving through an AI-assisted business workflow">
       <div className="absolute inset-[9%] rounded-[36%] border border-white/10 bg-white/[0.035] shadow-[0_0_80px_rgba(16,185,129,0.12)]" />
@@ -29,7 +30,7 @@ export function WorkflowVisual() {
       </svg>
       <motion.div
         className="absolute left-1/2 top-1/2 z-10 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[2rem] border border-white/15 bg-white/[0.09] shadow-2xl shadow-emerald/10 backdrop-blur-xl sm:size-40"
-        animate={reducedMotion ? undefined : { y: [0, -7, 0] }}
+        animate={shouldAnimate ? { y: [0, -7, 0] } : undefined}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
         <div className="grid size-16 place-items-center rounded-2xl bg-emerald text-ink shadow-lg shadow-emerald/25 sm:size-[4.5rem]">
@@ -41,9 +42,9 @@ export function WorkflowVisual() {
         <motion.div
           key={label}
           className={`absolute z-20 flex items-center gap-2 rounded-2xl border border-white/10 bg-[#151e3b]/90 px-3 py-2.5 text-[0.65rem] font-medium text-white/85 shadow-xl backdrop-blur-xl sm:gap-3 sm:px-4 sm:py-3 sm:text-xs ${className}`}
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
+          initial={shouldAnimate ? { opacity: 0, scale: 0.9 } : false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, delay: reducedMotion ? 0 : 0.15 + index * 0.12 }}
+          transition={{ duration: 0.45, delay: shouldAnimate ? 0.15 + index * 0.12 : 0 }}
         >
           <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white/10 text-emerald sm:size-9"><Icon size={17} /></span>
           <span className="max-w-[7rem] leading-tight">{label}</span>
