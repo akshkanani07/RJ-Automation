@@ -27,6 +27,7 @@ export async function PUT(request: Request) {
     founderName: parsed.data.founderName,
     founderRole: parsed.data.founderRole,
     stats: parsed.data.stats,
+    packages: parsed.data.packages,
   };
   try {
     await prisma.siteSettings.upsert({
@@ -34,7 +35,7 @@ export async function PUT(request: Request) {
       create: { id: "public", ...data },
       update: data,
     });
-    for (const path of ["/", "/about", "/contact", "/terms", "/privacy"]) revalidatePath(path);
+    for (const path of ["/", "/about", "/contact", "/terms", "/privacy", "/services"]) revalidatePath(path);
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
     console.error("Could not save public site settings.", error);

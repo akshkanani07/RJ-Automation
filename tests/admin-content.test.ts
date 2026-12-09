@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   inquiryUpdateSchema,
   insightInputSchema,
+  publicSiteSettingsSchema,
   testimonialInputSchema,
 } from "../src/lib/admin-content-schemas";
 import {
@@ -40,6 +41,7 @@ test("public site content falls back to configured defaults for empty DB values"
   assert.equal(DEFAULT_CONTACT_EMAIL, "rabadiyajeet70741@gmail.com");
   assert.equal(defaultPublicSiteSettings.founderName, "Mr. Jeet Rabadiya");
   assert.equal(defaultPublicSiteSettings.founderRole, "Founder & Automation Partner");
+  assert.deepEqual(defaultPublicSiteSettings.packages, []);
   assert.deepEqual(resolvePublicSiteSettings(null), defaultPublicSiteSettings);
   assert.deepEqual(resolvePublicSiteSettings({
     contactEmail: "",
@@ -50,6 +52,7 @@ test("public site content falls back to configured defaults for empty DB values"
     founderName: null,
     founderRole: "",
     stats: null,
+    packages: null,
   }), defaultPublicSiteSettings);
 });
 
@@ -63,6 +66,13 @@ test("public site content uses saved values without changing their text", () => 
     founderName: "Founder Example",
     founderRole: "Automation Partner",
     stats: [{ value: "One", label: "direct point of contact" }],
+    packages: [{
+      name: "Workflow starter",
+      priceRange: "₹ 10,000–₹ 20,000",
+      description: "A focused first automation.",
+      features: ["Process map", "Tested workflow"],
+      isPopular: true,
+    }],
   });
 
   assert.equal(resolved.email, "owner@example.com");
@@ -73,6 +83,41 @@ test("public site content uses saved values without changing their text", () => 
   assert.equal(resolved.founderName, "Founder Example");
   assert.equal(resolved.founderRole, "Automation Partner");
   assert.deepEqual(resolved.stats, [{ value: "One", label: "direct point of contact" }]);
+  assert.equal(resolved.packages[0]?.name, "Workflow starter");
+});
+
+test("service package settings require rupee ranges, cap bullets, and allow one highlighted option", () => {
+  const packageItem = {
+    name: "Workflow starter",
+    priceRange: "₹ 10,000–₹ 20,000",
+    description: "A focused first automation.",
+    features: ["Process map", "Tested workflow"],
+    isPopular: true,
+  };
+  const baseSettings = {
+    email: "",
+    phone: "+91 9876543210",
+    location: "India",
+    workingHours: "Weekdays",
+    aboutCopy: "I build careful systems for growing teams.",
+    founderName: "Mr. Jeet Rabadiya",
+    founderRole: "Founder & Automation Partner",
+    stats: [],
+  };
+
+  assert.equal(publicSiteSettingsSchema.safeParse({ ...baseSettings, packages: [packageItem] }).success, true);
+  assert.equal(publicSiteSettingsSchema.safeParse({
+    ...baseSettings,
+    packages: [{ ...packageItem, priceRange: "10,000–20,000" }],
+  }).success, false);
+  assert.equal(publicSiteSettingsSchema.safeParse({
+    ...baseSettings,
+    packages: [{ ...packageItem, features: ["one", "two", "three", "four", "five"] }],
+  }).success, false);
+  assert.equal(publicSiteSettingsSchema.safeParse({
+    ...baseSettings,
+    packages: [packageItem, { ...packageItem, name: "Another option" }],
+  }).success, false);
 });
 
 test("inquiry notes and insight drafts are validated", () => {

@@ -33,20 +33,22 @@ export default async function InsightDetailPage({ params }: RouteParams) {
 
   return (
     <article>
-      <header className="dark-surface py-16 sm:py-20">
+      <header className="bg-mist py-10 sm:py-14">
         <div className="section-wrap max-w-4xl">
-          <Link href="/insights" className="inline-flex min-h-11 items-center gap-2 text-sm text-white/65 hover:text-white">
-            <ArrowLeft size={15} /> All insights
-          </Link>
-          <p className="eyebrow mt-7 text-gold">INSIGHTS / {site.name.toUpperCase()}</p>
-          <h1 className="display-heading mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">{post.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/65">{post.excerpt}</p>
-          {post.publishedAt && (
-            <p className="mt-6 inline-flex items-center gap-2 text-sm text-white/55">
-              <CalendarDays size={15} />
-              <time dateTime={post.publishedAt.toISOString()}>{new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(post.publishedAt)}</time>
-            </p>
-          )}
+          <div className="dark-surface rounded-[2rem] p-7 sm:p-10">
+            <Link href="/insights" className="inline-flex min-h-11 items-center gap-2 text-sm text-white/70 hover:text-white">
+              <ArrowLeft size={15} /> All insights
+            </Link>
+            <p className="eyebrow mt-7 text-gold">INSIGHTS / {site.name.toUpperCase()}</p>
+            <h1 className="display-heading mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">{post.title}</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-white/70">{post.excerpt}</p>
+            {post.publishedAt && (
+              <p className="mt-6 inline-flex items-center gap-2 text-sm text-white/70">
+                <CalendarDays size={15} />
+                <time dateTime={post.publishedAt.toISOString()}>{new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(post.publishedAt)}</time>
+              </p>
+            )}
+          </div>
         </div>
       </header>
       <section className="bg-ivory py-14 sm:py-20">

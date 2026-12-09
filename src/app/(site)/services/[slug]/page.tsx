@@ -9,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceList, site } from "@/lib/site";
 import { TrackedLink } from "@/components/tracked-link";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 type RouteParams = { params: Promise<{ slug: string }> };
 
@@ -59,6 +60,25 @@ export default async function ServiceDetailPage({ params }: RouteParams) {
       url: site.url,
     },
   };
+  const miniProcess = [
+    "Map the current steps, systems, and edge cases.",
+    "Agree scope, tool fit, access, and human review points.",
+    "Build, test with realistic scenarios, and hand over practical notes.",
+  ];
+  const serviceFaqs = [
+    {
+      question: `Do I need to choose tools before ${service.title}?`,
+      answer: "No. We can start with the process and your existing systems, then discuss which tools fit the constraints.",
+    },
+    {
+      question: "How are edge cases handled?",
+      answer: "We identify exceptions and important decisions during discovery, then agree validation, visible failure paths, and human review where appropriate.",
+    },
+    {
+      question: "What happens after the build?",
+      answer: "The handover includes a walkthrough and practical documentation. Any ongoing support or maintenance is agreed separately.",
+    },
+  ];
 
   return (
     <article>
@@ -119,6 +139,36 @@ export default async function ServiceDetailPage({ params }: RouteParams) {
                 {service.tools.map((tool) => <span key={tool} className="rounded-full border border-ink/8 bg-ivory px-3 py-1.5 text-xs font-medium text-slate-600">{tool}</span>)}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mist py-16 sm:py-20">
+        <div className="section-wrap grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
+            <p className="eyebrow text-violet">WHO THIS IS FOR</p>
+            <h2 className="display-heading mt-3 text-2xl font-semibold text-ink">A good fit when the process is ready to be understood.</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">{service.whoFor}</p>
+            <h3 className="eyebrow mt-8 text-emerald-800">A SIMPLE FIRST PATH</h3>
+            <ol className="mt-4 space-y-3">
+              {miniProcess.map((step, index) => (
+                <li key={step} className="flex gap-3 text-sm leading-6 text-slate-600">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-emerald/10 font-mono text-xs font-medium text-emerald-900">0{index + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="rounded-3xl border border-ink/8 bg-ivory p-6 sm:p-8">
+            <p className="eyebrow text-emerald-800">A FEW PRACTICAL ANSWERS</p>
+            <Accordion className="mt-3 divide-y divide-ink/10" multiple>
+              {serviceFaqs.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`service-faq-${index + 1}`} className="border-0 py-2">
+                  <AccordionTrigger className="py-4 text-left text-sm font-semibold text-ink hover:no-underline">{faq.question}</AccordionTrigger>
+                  <AccordionContent className="pb-4 text-sm leading-7 text-slate-600">{faq.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </div>
       </section>

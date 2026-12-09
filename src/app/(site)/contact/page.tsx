@@ -15,11 +15,13 @@ export default async function ContactPage() {
   const settings = await getPublicSiteSettings();
   return (
     <>
-      <section className="dark-surface py-16 sm:py-20">
+      <section className="bg-mist py-10 sm:py-14">
         <div className="section-wrap">
-          <p className="eyebrow text-gold">CONTACT / START WITH A CONVERSATION</p>
-          <h1 className="display-heading mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">Tell me what’s taking longer than it should.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/65">No polished brief needed. Share what your team repeats, where information gets stuck, or the AI idea you’re curious about. I’ll reply personally.</p>
+          <div className="dark-surface rounded-[2rem] p-7 sm:p-10">
+            <p className="eyebrow text-gold">CONTACT / START WITH A CONVERSATION</p>
+            <h1 className="display-heading mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">Tell me what’s taking longer than it should.</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/65">No polished brief needed. Share what your team repeats, where information gets stuck, or the AI idea you’re curious about. I’ll reply personally.</p>
+          </div>
         </div>
       </section>
       <section className="bg-ivory py-14 sm:py-20">

@@ -21,6 +21,7 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
         founderName: true,
         founderRole: true,
         stats: true,
+        packages: true,
       },
     });
     return resolvePublicSiteSettings(record);

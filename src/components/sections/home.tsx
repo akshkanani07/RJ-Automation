@@ -4,7 +4,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { buttonVariants } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
-import { MotionReveal } from "@/components/motion-reveal";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ServiceIcon } from "@/components/service-icon";
 import { WorkflowCanvasMockup } from "@/components/product-mockups";
@@ -103,20 +102,29 @@ export function HomeSections({
             <SectionHeading eyebrow="What I can help with" title="Good automation starts with the work—not the tools." description="From a single repetitive task to a connected customer journey, I build practical systems around how your business already operates." />
             <Link href="/services" className="eyebrow inline-flex shrink-0 items-center gap-2 pb-2 text-ink hover:text-emerald-800">Explore all services <ArrowRight size={14} /></Link>
           </div>
-          <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-11 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {serviceList.map((service, index) => {
+              const featured = index < 2;
+              const fillsTabletRow = index === serviceList.length - 1;
               return (
-                <MotionReveal key={service.title} delay={Math.min(index * 0.04, 0.2)}>
-                  <Link href={`/services/${service.slug}`} className="surface-card group block h-full p-5 sm:p-6">
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className={`surface-card group flex h-full flex-col p-5 transition-transform sm:p-6 ${
+                    featured ? "sm:col-span-1 lg:col-span-3" : fillsTabletRow ? "sm:col-span-2 lg:col-span-2" : "sm:col-span-1 lg:col-span-2"
+                  } ${featured ? "bg-[linear-gradient(145deg,#fff,#f1f8f4_55%,#f6f2ff)]" : ""}`}
+                >
+                  <div className="flex items-center justify-between gap-3">
                     <ServiceIcon icon={service.icon} />
-                    <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-[1.02rem] font-bold tracking-tight text-ink">{service.title}</h3>
-                    <p className="mt-2.5 text-sm leading-6 text-slate-600">{service.description}</p>
-                    <p className="eyebrow mt-5 text-xs text-slate-600">{service.tools.join(" · ")}</p>
-                    <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800">
-                      Explore service <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </MotionReveal>
+                    {featured && <span className="eyebrow rounded-full bg-white/80 px-3 py-2 text-xs text-emerald-800">FEATURED SERVICE</span>}
+                  </div>
+                  <h3 className="display-heading mt-5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">{service.title}</h3>
+                  <p className="mt-2.5 line-clamp-1 text-sm leading-6 text-slate-600">{service.description}</p>
+                  <p className="eyebrow mt-5 text-xs text-slate-600">{service.tools.join(" · ")}</p>
+                  <span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-emerald-800">
+                    Explore <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
               );
             })}
           </div>
@@ -126,14 +134,17 @@ export function HomeSections({
       <section id="process" className="scroll-mt-24 bg-mist py-20 sm:py-24">
         <div className="section-wrap">
           <SectionHeading eyebrow="A clear path from idea to handover" title="A small, thoughtful process. No black box." description="You work directly with the person designing and building the automation—from the first conversation through to the handover." centered />
-          <div className="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-            <div className="absolute left-[8%] right-[8%] top-5 hidden h-px bg-gradient-to-r from-emerald/15 via-emerald/50 to-violet/20 lg:block" />
-            {processSteps.map((step, index) => (
-              <MotionReveal key={step.number} className="relative" delay={Math.min(index * 0.04, 0.16)}>
-                <div className="relative z-10 grid size-10 place-items-center rounded-full border border-emerald/25 bg-ivory font-mono text-xs font-medium text-emerald-800 shadow-sm">{step.number}</div>
-                <h3 className="mt-5 font-[family-name:var(--font-jakarta)] text-lg font-bold text-ink">{step.title}</h3>
+          <div className="relative mt-14 grid gap-8 lg:grid-cols-5 lg:gap-5">
+            <div aria-hidden="true" className="absolute bottom-7 left-5 top-5 w-px bg-gradient-to-b from-emerald/25 via-emerald/60 to-violet/35 lg:bottom-auto lg:left-5 lg:right-5 lg:top-5 lg:h-px lg:w-auto lg:bg-gradient-to-r" />
+            {processSteps.map((step) => (
+              <article key={step.number} className="relative min-w-0 pl-14 lg:pl-0 lg:pt-14">
+                <div className="absolute left-0 top-0 z-10 grid size-10 place-items-center rounded-full border border-emerald/30 bg-ivory font-mono text-xs font-medium text-emerald-800 shadow-sm lg:left-0 lg:top-0">
+                  {step.number}
+                </div>
+                <p className="eyebrow text-xs text-emerald-800">OUTCOME</p>
+                <h3 className="mt-2 font-[family-name:var(--font-jakarta)] text-lg font-bold text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
-              </MotionReveal>
+              </article>
             ))}
           </div>
         </div>
@@ -146,10 +157,10 @@ export function HomeSections({
             <Link href="/work" className="eyebrow inline-flex shrink-0 items-center gap-2 pb-2 text-ink hover:text-emerald-800">View all work <ArrowRight size={14} /></Link>
           </div>
           <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.slice(0, 4).map((project, index) => (
-              <MotionReveal key={project.id} delay={Math.min(index * 0.05, 0.15)}>
+            {projects.slice(0, 4).map((project) => (
+              <div key={project.id}>
                 <ProjectCard project={project} />
-              </MotionReveal>
+              </div>
             ))}
           </div>
           {projects.length === 0 && (
@@ -203,16 +214,35 @@ export function HomeSections({
         <div className="section-wrap grid gap-12 md:grid-cols-[0.75fr_1.25fr]">
           <div>
             <SectionHeading eyebrow="Frequently asked" title="A few useful answers." description="Still unsure whether your process is a fit? Tell me what you’re trying to improve and we can work it out together." />
-            <div className="mt-7"><WhatsAppButton appearance="pill" /></div>
           </div>
-          <Accordion className="divide-y divide-ink/10" multiple>
-            {faqs.map((faq, index) => (
-              <AccordionItem key={faq.question} value={`faq-${index + 1}`} className="border-0 py-2">
-                <AccordionTrigger className="py-4 text-left font-[family-name:var(--font-jakarta)] text-base font-semibold text-ink hover:no-underline">{faq.question}</AccordionTrigger>
-                <AccordionContent className="max-w-2xl pb-4 text-sm leading-7 text-slate-600">{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div>
+            <Accordion className="divide-y divide-ink/10" multiple>
+              {faqs.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`faq-${index + 1}`} className="border-0 py-2">
+                  <AccordionTrigger className="py-4 text-left font-[family-name:var(--font-jakarta)] text-base font-semibold text-ink hover:no-underline">{faq.question}</AccordionTrigger>
+                  <AccordionContent className="max-w-2xl pb-4 text-sm leading-7 text-slate-600">{faq.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+            <div className="surface-card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <p className="eyebrow text-violet">STILL UNSURE?</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">Share the process you have in mind and I’ll help you consider a practical next step.</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-3">
+                <WhatsAppButton appearance="pill" />
+                {site.calUrl ? (
+                  <TrackedLink href={site.calUrl} external source="home_faq" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 px-4 text-sm font-semibold text-ink transition-colors hover:bg-mist">
+                    Book a call <ArrowUpRight size={14} />
+                  </TrackedLink>
+                ) : (
+                  <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 px-4 text-sm font-semibold text-ink transition-colors hover:bg-mist">
+                    Start a conversation <ArrowRight size={14} />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

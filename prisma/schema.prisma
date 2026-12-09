@@ -91,6 +91,7 @@ model SiteSettings {
   founderName  String?
   founderRole  String?
   stats        Json?
+  packages     Json?
   updatedAt    DateTime @updatedAt
 }
 

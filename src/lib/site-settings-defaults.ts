@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { siteStatsSchema, type SiteStat } from "@/lib/site-settings-schema";
+import { sitePackagesSchema, siteStatsSchema, type SitePackage, type SiteStat } from "@/lib/site-settings-schema";
 
 export type PublicSiteSettings = {
   email: string;
@@ -10,6 +10,7 @@ export type PublicSiteSettings = {
   founderName: string;
   founderRole: string;
   stats: SiteStat[];
+  packages: SitePackage[];
 };
 
 export type SiteSettingsRecord = {
@@ -21,6 +22,7 @@ export type SiteSettingsRecord = {
   founderName: string | null;
   founderRole: string | null;
   stats: unknown;
+  packages: unknown;
 };
 
 export const defaultPublicSiteSettings: PublicSiteSettings = {
@@ -32,6 +34,7 @@ export const defaultPublicSiteSettings: PublicSiteSettings = {
   founderName: site.founderName,
   founderRole: site.founderRole,
   stats: site.stats.map((stat) => ({ ...stat })),
+  packages: [],
 };
 
 function valueOrDefault(value: string | null | undefined, fallback: string): string {
@@ -43,6 +46,7 @@ export function resolvePublicSiteSettings(
 ): PublicSiteSettings {
   if (!record) return defaultPublicSiteSettings;
   const parsedStats = siteStatsSchema.safeParse(record.stats);
+  const parsedPackages = sitePackagesSchema.safeParse(record.packages);
   return {
     email: valueOrDefault(record.contactEmail, defaultPublicSiteSettings.email),
     phone: valueOrDefault(record.phone, defaultPublicSiteSettings.phone),
@@ -52,5 +56,6 @@ export function resolvePublicSiteSettings(
     founderName: valueOrDefault(record.founderName, defaultPublicSiteSettings.founderName),
     founderRole: valueOrDefault(record.founderRole, defaultPublicSiteSettings.founderRole),
     stats: parsedStats.success ? parsedStats.data : defaultPublicSiteSettings.stats.map((stat) => ({ ...stat })),
+    packages: parsedPackages.success ? parsedPackages.data : [],
   };
 }

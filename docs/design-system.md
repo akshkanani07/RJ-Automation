@@ -34,3 +34,10 @@ The site uses one mixed premium theme, not a light/dark mode:
 - `ToolsMarquee` shows monochrome tool-name chips, pauses on hover/focus, and becomes static for reduced-motion preferences. Its duplicated visual row is hidden from assistive technology; the screen-reader list supplies tool names.
 - `StatsStrip` reads its values from public Site Settings. Only all-numeric values count up, once when visible, and that effect is skipped for reduced motion.
 - `EmptyState` replaces plain dashed boxes with a small workflow illustration, a concise honest message, and a contact link.
+
+## Page patterns
+
+- The home services bento uses two wide lead cards followed by consistent service cards. Cards link to their service details, and the final tablet card spans both columns rather than becoming an orphan.
+- The process timeline is static, with a separate visible connector behind numbered nodes. It stays vertical on narrow layouts and becomes horizontal at large widths.
+- The Services page uses a horizontally scrollable, touch-sized anchor index on mobile and a sticky vertical index on large screens. Keep its active section state in sync with the visible service section.
+- Optional package cards are sourced only from owner-edited Site Settings. With no packages configured, render no package section; prices are clearly marked as starting ranges with final quotes agreed after discussion.

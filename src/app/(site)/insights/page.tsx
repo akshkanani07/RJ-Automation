@@ -15,11 +15,21 @@ export default async function InsightsPage() {
   const posts = await getPublishedInsights();
   return (
     <>
-      <section className="dark-surface py-20 sm:py-24">
-        <div className="section-wrap">
-          <p className="eyebrow text-gold">INSIGHTS / PRACTICAL NOTES</p>
-          <h1 className="display-heading mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">Useful thinking for work that runs better.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/65">Field notes on thoughtful automation, applied AI, and the details that make connected systems dependable.</p>
+      <section className="bg-ivory py-14 sm:py-20">
+        <div className="section-wrap grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-emerald-800">INSIGHTS / PRACTICAL NOTES</p>
+            <h1 className="display-heading mt-5 text-4xl font-semibold leading-tight text-ink sm:text-5xl md:text-6xl">Useful thinking for work that runs better.</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Field notes on thoughtful automation, applied AI, and the details that make connected systems dependable.</p>
+          </div>
+          <div className="dark-surface rounded-[2rem] p-7 sm:p-9">
+            <p className="eyebrow text-gold">A PRACTICAL LENS</p>
+            <ul className="mt-5 space-y-4 text-sm leading-6 text-white/75">
+              <li>Understand the work before choosing a tool.</li>
+              <li>Make handoffs and exceptions visible.</li>
+              <li>Keep people involved where judgement matters.</li>
+            </ul>
+          </div>
         </div>
       </section>
       <section className="bg-ivory py-16 sm:py-20">

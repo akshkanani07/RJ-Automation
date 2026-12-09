@@ -12,8 +12,54 @@ export function PublicSiteSettingsForm({ initialSettings }: { initialSettings: P
   const [settings, setSettings] = useState(initialSettings);
   const [busy, setBusy] = useState(false);
 
-  function updateField(field: Exclude<keyof PublicSiteSettings, "stats">, value: string) {
+  function updateField(field: Exclude<keyof PublicSiteSettings, "stats" | "packages">, value: string) {
     setSettings((current) => ({ ...current, [field]: value }));
+  }
+
+  function updatePackage(index: number, field: "name" | "priceRange" | "description", value: string) {
+    setSettings((current) => ({
+      ...current,
+      packages: current.packages.map((item, packageIndex) => (
+        packageIndex === index ? { ...item, [field]: value } : item
+      )),
+    }));
+  }
+
+  function updatePackageFeatures(index: number, value: string) {
+    const features = value.split("\n").map((feature) => feature.trim()).filter(Boolean);
+    setSettings((current) => ({
+      ...current,
+      packages: current.packages.map((item, packageIndex) => (
+        packageIndex === index ? { ...item, features } : item
+      )),
+    }));
+  }
+
+  function updatePackagePopular(index: number, isPopular: boolean) {
+    setSettings((current) => ({
+      ...current,
+      packages: current.packages.map((item, packageIndex) => (
+        packageIndex === index ? { ...item, isPopular } : isPopular ? { ...item, isPopular: false } : item
+      )),
+    }));
+  }
+
+  function addPackage() {
+    setSettings((current) => (
+      current.packages.length >= 3
+        ? current
+        : {
+            ...current,
+            packages: [...current.packages, { name: "", priceRange: "", description: "", features: [], isPopular: false }],
+          }
+    ));
+  }
+
+  function removePackage(index: number) {
+    setSettings((current) => ({
+      ...current,
+      packages: current.packages.filter((_, packageIndex) => packageIndex !== index),
+    }));
   }
 
   function updateStat(index: number, field: "value" | "label", value: string) {
@@ -112,6 +158,44 @@ export function PublicSiteSettingsForm({ initialSettings }: { initialSettings: P
         ))}
         <Button type="button" variant="outline" disabled={settings.stats.length >= 6} onClick={addStat} className="min-h-11 gap-2 rounded-full px-4">
           <Plus size={15} /> Add stat
+        </Button>
+      </fieldset>
+      <fieldset className="space-y-4 rounded-2xl border border-ink/8 bg-mist p-4 sm:p-5">
+        <legend className="px-1 text-sm font-semibold text-ink">Optional service packages</legend>
+        <p className="text-sm leading-6 text-slate-600">Add up to three packages. Ranges must include ₹ and are shown as starting ranges; final quotes are agreed after discussion. Leave this list empty to hide packages from the public Services page.</p>
+        {settings.packages.map((item, index) => (
+          <div key={index} className="space-y-3 rounded-xl border border-ink/8 bg-white p-3 sm:p-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-2 text-sm font-medium text-ink">
+                Package name
+                <Input required maxLength={80} value={item.name} onChange={(event) => updatePackage(index, "name", event.target.value)} className="h-11" />
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-ink">
+                Starting range (₹)
+                <Input required maxLength={80} value={item.priceRange} onChange={(event) => updatePackage(index, "priceRange", event.target.value)} placeholder="₹ …" className="h-11" />
+              </label>
+            </div>
+            <label className="grid gap-2 text-sm font-medium text-ink">
+              Short description
+              <Textarea required maxLength={240} rows={2} value={item.description} onChange={(event) => updatePackage(index, "description", event.target.value)} />
+            </label>
+            <label className="grid gap-2 text-sm font-medium text-ink">
+              Bullet points (one per line, up to 4)
+              <Textarea maxLength={500} rows={4} value={item.features.join("\n")} onChange={(event) => updatePackageFeatures(index, event.target.value)} />
+            </label>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-ink">
+                <input type="checkbox" checked={item.isPopular} onChange={(event) => updatePackagePopular(index, event.target.checked)} className="size-5 accent-emerald" />
+                Most chosen
+              </label>
+              <Button type="button" variant="outline" aria-label={`Remove package ${index + 1}`} onClick={() => removePackage(index)} className="min-h-11 gap-2 rounded-full px-4">
+                <Trash2 size={15} /> Remove
+              </Button>
+            </div>
+          </div>
+        ))}
+        <Button type="button" variant="outline" disabled={settings.packages.length >= 3} onClick={addPackage} className="min-h-11 gap-2 rounded-full px-4">
+          <Plus size={15} /> Add package
         </Button>
       </fieldset>
       <Button type="submit" disabled={busy} className="h-11 gap-2 rounded-full px-5">

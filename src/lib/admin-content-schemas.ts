@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { siteStatsSchema } from "@/lib/site-settings-schema";
+import { sitePackagesSchema, siteStatsSchema } from "@/lib/site-settings-schema";
 
 export const inquiryStatusSchema = z.enum(["NEW", "CONTACTED", "CLOSED"]);
 
@@ -37,4 +37,5 @@ export const publicSiteSettingsSchema = z.object({
   founderName: z.string().trim().min(2).max(100),
   founderRole: z.string().trim().min(2).max(120),
   stats: siteStatsSchema,
+  packages: sitePackagesSchema,
 });

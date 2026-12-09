@@ -24,11 +24,11 @@ export default async function AboutPage() {
   const settings = await getPublicSiteSettings();
   return (
     <>
-      <section className="dark-surface relative overflow-hidden py-16 sm:py-20 lg:py-24">
-        <div className="section-wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
-          <div className="relative z-10 max-w-2xl">
+      <section className="bg-mist py-10 sm:py-14 lg:py-16">
+        <div className="section-wrap grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-12">
+          <div className="dark-surface relative isolate overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-12">
             <p className="eyebrow text-gold">ABOUT / INDEPENDENT BY DESIGN</p>
-            <h1 className="display-heading mt-5 text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl">Automation should make good work easier.</h1>
+            <h1 className="display-heading mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl">Automation should make good work easier.</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">RJ Automation is a solo practice built around practical systems, clear decisions, and respect for the people doing the work.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm text-white/80">
