@@ -37,6 +37,7 @@ The site uses one mixed premium theme, not a light/dark mode:
 
 ## Page patterns
 
+- The owner sign-in uses a responsive split panel on large screens and a stacked layout on mobile. Keep the form centered and legible, preserve a clear public-site link, and make password visibility keyboard-accessible without changing authentication behavior.
 - The home services bento uses two wide lead cards followed by consistent service cards. Cards link to their service details, and the final tablet card spans both columns rather than becoming an orphan.
 - The process timeline is static, with a separate visible connector behind numbered nodes. It stays vertical on narrow layouts and becomes horizontal at large widths.
 - The Services page uses a horizontally scrollable, touch-sized anchor index on mobile and a sticky vertical index on large screens. Keep its active section state in sync with the visible service section.

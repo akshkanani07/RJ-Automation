@@ -38,13 +38,18 @@ function readHidden(prompt: string): Promise<string> {
   });
 }
 
-try {
-  const password = await readHidden("Owner password (minimum 12 characters): ");
-  if (password.length < 12) {
-    throw new Error("Choose a password with at least 12 characters.");
+async function main() {
+  try {
+    const password = await readHidden("Owner password (minimum 12 characters): ");
+    if (password.length < 12) {
+      throw new Error("Choose a password with at least 12 characters.");
+    }
+    const hash = await bcrypt.hash(password, 12);
+    console.log(`ADMIN_PASSWORD_HASH=${hash.replace(/\$/g, "\\$")}`);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : "Could not hash password.");
+    process.exitCode = 1;
   }
-  console.log(`ADMIN_PASSWORD_HASH=${await bcrypt.hash(password, 12)}`);
-} catch (error) {
-  console.error(error instanceof Error ? error.message : "Could not hash password.");
-  process.exitCode = 1;
 }
+
+void main();

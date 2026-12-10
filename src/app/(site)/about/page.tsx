@@ -25,7 +25,7 @@ export default async function AboutPage() {
   return (
     <>
       <section className="bg-mist py-10 sm:py-14 lg:py-16">
-        <div className="section-wrap grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-12">
+        <div className="section-wrap grid min-w-0 grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12">
           <div className="dark-surface relative isolate overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-12">
             <p className="eyebrow text-gold">ABOUT / INDEPENDENT BY DESIGN</p>
             <h1 className="display-heading mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl">Automation should make good work easier.</h1>

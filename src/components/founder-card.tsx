@@ -41,9 +41,9 @@ export function FounderCard({
   const portrait = getFounderPortrait();
 
   return (
-    <article className={`rounded-3xl bg-gradient-to-br from-emerald/65 via-violet/50 to-gold/55 p-px shadow-[0_24px_70px_rgba(11,16,32,0.2)] ${className}`}>
-      <div className="grid overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#101832] sm:grid-cols-[0.86fr_1.14fr]">
-        <div className="relative aspect-[4/5] min-h-[260px] overflow-hidden bg-ink sm:min-h-full">
+    <article className={`min-w-0 rounded-3xl bg-gradient-to-br from-emerald/65 via-violet/50 to-gold/55 p-px shadow-[0_24px_70px_rgba(11,16,32,0.2)] ${className}`}>
+      <div className="grid min-w-0 overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#101832] sm:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)]">
+        <div className="relative aspect-[4/5] min-h-[260px] min-w-0 overflow-hidden bg-ink sm:aspect-auto sm:min-h-full">
           {portrait ? (
             <Image
               src={portrait}
@@ -59,9 +59,9 @@ export function FounderCard({
           )}
           {portrait && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />}
         </div>
-        <div className="flex flex-col justify-center p-6 text-white sm:p-8 lg:p-9">
+        <div className="flex min-w-0 flex-col justify-center p-6 text-white sm:p-8 lg:p-9">
           <p className="eyebrow text-emerald-200">YOUR DIRECT POINT OF CONTACT</p>
-          <h2 className="display-heading mt-4 text-2xl font-semibold leading-tight sm:text-3xl">{name}</h2>
+          <h2 className="display-heading mt-4 break-words text-2xl font-semibold leading-tight sm:text-3xl">{name}</h2>
           <p className="mt-2 text-sm font-medium text-gold">{role}</p>
           <div className="my-6 h-px w-14 bg-gradient-to-r from-emerald to-violet" />
           <p className="text-sm leading-7 text-white/75">{note}</p>
