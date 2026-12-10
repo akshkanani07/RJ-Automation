@@ -49,3 +49,22 @@ test("contact requirement text is capped before it is added to the message", () 
 
   assert.equal(requirement?.length, 800);
 });
+
+test("ROI WhatsApp messages include computed values with estimate labels", () => {
+  const link = new URL(buildWhatsAppLink({
+    type: "estimate",
+    estimate: {
+      monthlyHours: "18.2",
+      monthlyLaborValue: "₹9,100",
+      payback: "8.5 months",
+    },
+  }));
+  const message = link.searchParams.get("text");
+
+  assert.ok(message);
+  assert.match(message, /Automation estimate/);
+  assert.match(message, /\*Estimated monthly time recovered:\* 18\.2 hours/);
+  assert.match(message, /\*Estimated monthly labor value:\* ₹9,100/);
+  assert.match(message, /\*Estimated setup payback:\* 8\.5 months/);
+  assert.match(message, /not a promised result/);
+});

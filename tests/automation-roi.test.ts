@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateAutomationRoi } from "../src/lib/automation-roi";
+import { calculateAutomationRoi, clampAutomationRoiInput } from "../src/lib/automation-roi";
 
 test("calculates recovered time, first-year value, ROI, and payback", () => {
   const result = calculateAutomationRoi({
@@ -52,4 +52,11 @@ test("caps the automatable share and leaves ROI undefined when no costs are ente
 
   assert.equal(result.weeklyHoursRecovered, 1);
   assert.equal(result.firstYearRoiPercent, null);
+});
+
+test("clamps calculator inputs at zero and the configured field maximum", () => {
+  assert.equal(clampAutomationRoiInput("weeklyRuns", -1), 0);
+  assert.equal(clampAutomationRoiInput("weeklyRuns", 2_000, 1_000), 1_000);
+  assert.equal(clampAutomationRoiInput("automatablePercent", 150), 100);
+  assert.equal(clampAutomationRoiInput("teamSize", Number.NaN), 0);
 });

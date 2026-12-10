@@ -19,18 +19,34 @@ export type AutomationRoiResult = {
   paybackMonths: number | null;
 };
 
-function bounded(value: number, maximum: number): number {
-  return Number.isFinite(value) ? Math.min(Math.max(value, 0), maximum) : 0;
+const inputMaximums: Record<keyof AutomationRoiInputs, number> = {
+  weeklyRuns: 100_000,
+  minutesPerRun: 1_440,
+  teamSize: 10_000,
+  automatablePercent: 100,
+  hourlyCost: 10_000_000,
+  setupCost: 10_000_000_000,
+  monthlyOperatingCost: 1_000_000_000,
+};
+
+export function clampAutomationRoiInput(
+  key: keyof AutomationRoiInputs,
+  value: number,
+  maximum = inputMaximums[key],
+): number {
+  return Number.isFinite(value)
+    ? Math.min(Math.max(value, 0), inputMaximums[key], maximum)
+    : 0;
 }
 
 export function calculateAutomationRoi(inputs: AutomationRoiInputs): AutomationRoiResult {
-  const weeklyRuns = bounded(inputs.weeklyRuns, 100_000);
-  const minutesPerRun = bounded(inputs.minutesPerRun, 1_440);
-  const teamSize = bounded(inputs.teamSize, 10_000);
-  const automatableFraction = bounded(inputs.automatablePercent, 100) / 100;
-  const hourlyCost = bounded(inputs.hourlyCost, 10_000_000);
-  const setupCost = bounded(inputs.setupCost, 10_000_000_000);
-  const monthlyOperatingCost = bounded(inputs.monthlyOperatingCost, 1_000_000_000);
+  const weeklyRuns = clampAutomationRoiInput("weeklyRuns", inputs.weeklyRuns);
+  const minutesPerRun = clampAutomationRoiInput("minutesPerRun", inputs.minutesPerRun);
+  const teamSize = clampAutomationRoiInput("teamSize", inputs.teamSize);
+  const automatableFraction = clampAutomationRoiInput("automatablePercent", inputs.automatablePercent) / 100;
+  const hourlyCost = clampAutomationRoiInput("hourlyCost", inputs.hourlyCost);
+  const setupCost = clampAutomationRoiInput("setupCost", inputs.setupCost);
+  const monthlyOperatingCost = clampAutomationRoiInput("monthlyOperatingCost", inputs.monthlyOperatingCost);
 
   const weeklyHoursRecovered =
     (weeklyRuns * minutesPerRun * teamSize * automatableFraction) / 60;

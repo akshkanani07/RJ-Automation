@@ -142,7 +142,23 @@ export function ContactForm() {
       </div>
       <WhatsAppButton type="submit" appearance="pill" size="lg" label="Send inquiry on WhatsApp" />
       <p className="text-xs leading-5 text-slate-500">Your message will open in WhatsApp, just press send there.</p>
-      {whatsAppResult?.kind === "opened" && <p className="text-sm leading-6 text-emerald-800" role="status">WhatsApp is open with your message. Send it there to complete your inquiry.</p>}
+      {whatsAppResult?.kind === "opened" && (
+        <div className="space-y-2 rounded-xl bg-emerald/10 p-4 text-sm leading-6 text-emerald-950" role="status">
+          <p>Your message is ready in WhatsApp. Press Send there to complete your inquiry.</p>
+          <Button
+            type="button"
+            variant="link"
+            className="min-h-11 px-0 text-emerald-900"
+            onClick={() => {
+              setWhatsAppResult(null);
+              setSaveError(null);
+              reset();
+            }}
+          >
+            Send another message
+          </Button>
+        </div>
+      )}
       {whatsAppResult?.kind === "blocked" && (
         <div className="flex flex-wrap items-center gap-2 text-sm leading-6 text-slate-700" role="status">
           <span>{whatsAppResult.copied ? "WhatsApp did not open; the link has been copied." : "WhatsApp did not open. Copy the link to continue."}</span>

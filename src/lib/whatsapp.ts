@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export type WhatsAppInquiry = {
-  type: "project" | "service" | "general" | "contact";
+  type: "project" | "service" | "general" | "contact" | "estimate";
   projectTitle?: string;
   projectUrl?: string;
   serviceName?: string;
@@ -12,6 +12,11 @@ export type WhatsAppInquiry = {
   company?: string;
   budget?: string;
   message?: string;
+  estimate?: {
+    monthlyHours: string;
+    monthlyLaborValue: string;
+    payback: string;
+  };
 };
 
 function cleanLine(value?: string): string {
@@ -78,6 +83,24 @@ function buildMessage(input: WhatsAppInquiry): string {
       message,
       "",
       "Please get back to me at your earliest convenience.",
+      "",
+      "Thank you.",
+    ].join("\n");
+  }
+
+  if (input.type === "estimate") {
+    const estimate = input.estimate;
+    if (!estimate) throw new Error("An estimate is required for an estimate inquiry.");
+    return [
+      "Hello RJ Automation,",
+      "",
+      "*Automation estimate* (based on my assumptions, not a promised result)",
+      "",
+      `*Estimated monthly time recovered:* ${cleanLine(estimate.monthlyHours)} hours`,
+      `*Estimated monthly labor value:* ${cleanLine(estimate.monthlyLaborValue)}`,
+      `*Estimated setup payback:* ${cleanLine(estimate.payback)}`,
+      "",
+      "Could we discuss whether these assumptions fit my workflow?",
       "",
       "Thank you.",
     ].join("\n");

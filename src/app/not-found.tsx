@@ -14,6 +14,11 @@ export default function NotFound() {
           <Link href="/" className={buttonVariants({ size: "lg" }) + " h-12 gap-2 rounded-full px-6"}><ArrowLeft size={16} /> Back home</Link>
           <WhatsAppButton appearance="pill" size="lg" />
         </div>
+        <nav aria-label="Helpful pages" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/85">
+          <Link className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline" href="/services">Services</Link>
+          <Link className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline" href="/work">Work</Link>
+          <Link className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline" href="/contact">Contact</Link>
+        </nav>
       </div>
     </section>
   );
